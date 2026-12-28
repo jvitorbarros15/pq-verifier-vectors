@@ -1,0 +1,12 @@
+target,id,file,line,operator,old,new,status,failed_valid,accepted
+lms,lms-msg_unbound,src/LMS.sol,245,msg_unbound,uint256 len = 22 + n + msgLen;,uint256 len = 22 + n;,ran,checks:accept:_last_leaf,
+lms,lms-msg_32,src/LMS.sol,245,msg_32,uint256 len = 22 + n + msgLen;,uint256 len = 22 + n + (msgLen > 32 ? 32 : msgLen);,ran,checks:accept:_last_leaf,
+lms,lms-root_16bit,src/LMS.sol,340,root_16bit,"return climb(I, lay.q, lay.h, lay.m, Kc, path, _alloc(22 + 64 + 32)) == T1;","return bytes2(climb(I, lay.q, lay.h, lay.m, Kc, path, _alloc(22 + 64 + 32))) == ",ran,,"checks:root,_last_byte"
+lms,lms-hss_unbound,src/LMS.sol,84,hss_unbound," if (!_verifyLMS(keyPtr, keyLen, pubPtr, pubLen, sigPtr, sigLen)) return false; ",,ran,,"checks:HSS,_upper_signature_broken checks:HSS,_middle_signature_broken checks:HSS,_public_key_one_byte_longer"
+lms,lms-q_range,src/LMS.sol,138,q_range,if (lay.q >= (1 << lay.h) || sigLen,if (sigLen,ran,,checks:leaf_number_2^h
+lms,lms-ots_type,src/LMS.sol,132,ots_type," if (_u32(sigPtr + 4) != otstype) return (false, lay); ",,ran,,checks:one-time_type_differs_from_the_key's
+lms,lms-lms_type,src/LMS.sol,137,lms_type," if (_u32(sigPtr + 8 + otsLen) != pubtype) return (false, lay); ",,ran,,checks:tree_type_differs_from_the_key's
+lms,lms-n_eq_m,src/LMS.sol,139,n_eq_m," if (lay.n != lay.m) return (false, lay); ",,ran,,checks:24-byte_one-time_hash_in_a_32-byte_tree
+lms,lms-levels,src/LMS.sol,69,levels, if (nspk + 1 != levels) return false; ,,ran,,"checks:HSS,_fewer_levels_than_the_key_says checks:HSS,_more_levels_than_the_key_says"
+lms,lms-levels_gt,src/LMS.sol,69,levels_gt, if (nspk + 1 != levels) return false;, if (nspk + 1 > levels) return false;,ran,,"checks:HSS,_fewer_levels_than_the_key_says"
+lms,lms-siglen_ge,src/LMS.sol,138,siglen_ge,sigLen != 12 + otsLen + lay.m * lay.h,sigLen < 12 + otsLen + lay.m * lay.h,ran,,"checks:signature_one_byte_longer checks:HSS,_signature_one_byte_longer"

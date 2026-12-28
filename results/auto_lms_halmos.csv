@@ -1,0 +1,137 @@
+id,line,halmos,failed_lemmas,seconds
+lms-dc6a28,64,pass (2 passed),,13
+lms-b4106e,66,pass (2 passed),,13
+lms-18c2e6,67,pass (2 passed),,13
+lms-a5605d,69,pass (2 passed),,13
+lms-1315bf,76,pass (2 passed),,12
+lms-8b95f8,80,pass (2 passed),,12
+lms-b0a18c,84,pass (2 passed),,12
+lms-6f27fa,123,pass (2 passed),,12
+lms-7d25cd,127,pass (2 passed),,12
+lms-1753b7,128,fail (1 passed),check_parse,13
+lms-3fc292,130,pass (2 passed),,11
+lms-e10053,132,fail (1 passed),check_parse,27
+lms-d7c62d,134,pass (2 passed),,11
+lms-0a415e,136,pass (2 passed),,11
+lms-78085e,137,fail (1 passed),check_parse,12
+lms-fe38dc,138,fail (1 passed),check_parse,12
+lms-b8c99d,139,fail (1 passed),check_parse,12
+lms-aa4ef8,146,pass (2 passed),,12
+lms-b48398,148,pass (2 passed),,12
+lms-a327ba,150,fail (1 passed),check_hssLengths,14
+lms-a77eea,152,fail (1 passed),check_hssLengths,12
+lms-0d483d,158,fail (1 passed),check_hssLengths,12
+lms-d6d227,160,fail (1 passed),check_hssLengths,12
+lms-c70285,330,pass (2 passed),,11
+lms-f9c9b5,158,fail (1 passed),check_hssLengths,12
+lms-f7cee9,246,pass (2 passed),,11
+lms-cc01fe,80,pass (2 passed),,12
+lms-79e714,41,fail (0 passed),check_hssLengths check_parse,13
+lms-c5ac4b,128,fail (1 passed),check_parse,13
+lms-0af889,123,pass (2 passed),,12
+lms-1a422c,279,pass (2 passed),,12
+lms-0c47d3,66,pass (2 passed),,11
+lms-8398a2,146,pass (2 passed),,12
+lms-575293,335,pass (2 passed),,11
+lms-7f05f8,132,fail (1 passed),check_parse,21
+lms-3f9eb1,335,pass (2 passed),,11
+lms-796526,252,pass (2 passed),,11
+lms-01c665,130,pass (2 passed),,11
+lms-2456ab,315,pass (4 passed),,22
+lms-3603d1,49,fail (0 passed),check_hssLengths check_parse,13
+lms-2802aa,158,fail (1 passed),check_hssLengths,11
+lms-960ab2,340,pass (2 passed),,11
+lms-98f633,340,pass (2 passed),,11
+lms-fe4882,138,fail (1 passed),check_parse,12
+lms-38a2d2,137,fail (1 passed),check_parse,12
+lms-16848d,136,pass (2 passed),,11
+lms-b14d01,267,pass (2 passed),,11
+lms-7e426d,146,fail (1 passed),check_hssLengths,11
+lms-ea48b0,148,fail (1 passed),check_hssLengths,11
+lms-321b6c,43,fail (0 passed),check_hssLengths check_parse,12
+lms-4d1930,171,pass (18 passed),,595
+lms-5e1258,315,pass (4 passed),,27
+lms-c82628,64,pass (2 passed),,11
+lms-3d7ace,152,fail (1 passed),check_hssLengths,11
+lms-eca076,43,fail (0 passed),check_hssLengths check_parse,12
+lms-f8f131,76,pass (2 passed),,11
+lms-1f7628,80,pass (2 passed),,11
+lms-220cdc,138,fail (1 passed),check_parse,12
+lms-98e67c,39,fail (0 passed),check_hssLengths check_parse,12
+lms-443a6b,67,pass (2 passed),,11
+lms-5ccdd5,138,fail (1 passed),check_parse,12
+lms-a8079b,69,pass (2 passed),,11
+lms-b57e10,44,pass (2 passed),,11
+lms-9f4413,128,fail (1 passed),check_parse,12
+lms-01835b,228,pass (12 passed),,21
+lms-ed2bd0,260,pass (2 passed),,15
+lms-1abd33,64,pass (2 passed),,16
+lms-9ce874,76,pass (2 passed),,15
+lms-3d1504,136,pass (2 passed),,13
+lms-6eae45,44,pass (2 passed),,13
+lms-9c6317,315,pass (4 passed),,25
+lms-e7ec49,132,fail (1 passed),check_parse,22
+lms-6ab9a6,183,pass (18 passed),,832
+lms-b9ca1a,67,pass (2 passed),,22
+lms-d31bfc,146,pass (2 passed),,18
+lms-542ae7,160,fail (1 passed),check_hssLengths,17
+lms-ec8ce6,150,fail (1 passed),check_hssLengths,18
+lms-a3be1a,299,pass (4 passed),,33
+lms-74ecb1,40,fail (0 passed),check_hssLengths check_parse,18
+lms-359a3f,123,pass (2 passed),,17
+lms-20b533,130,pass (2 passed),,17
+lms-a2ae01,137,fail (1 passed),check_parse,19
+lms-fd0b23,340,pass (2 passed),,18
+lms-50081e,80,pass (2 passed),,17
+lms-368bfd,261,pass (2 passed),,18
+lms-4ebf17,158,fail (1 passed),check_hssLengths,18
+lms-aa87f5,146,pass (2 passed),,21
+lms-2a9706,299,pass (4 passed),,34
+lms-47dd13,340,pass (2 passed),,17
+lms-471b16,37,fail (0 passed),check_hssLengths check_parse,18
+lms-4b67d7,279,pass (2 passed),,17
+lms-ab5867,66,pass (2 passed),,17
+lms-6f3674,139,fail (1 passed),check_parse,17
+lms-372dfd,261,pass (2 passed),,17
+lms-de7450,36,fail (1 passed),check_hssLengths,17
+lms-a521f9,138,fail (1 passed),check_parse,18
+lms-f313fb,44,pass (2 passed),,17
+lms-61f8b4,130,pass (2 passed),,17
+lms-a7e26e,228,pass (12 passed),,26
+lms-7a7b8c,340,pass (2 passed),,17
+lms-0ff491,66,pass (2 passed),,17
+lms-46eeac,50,pass (2 passed),,17
+lms-1ccb2c,158,fail (1 passed),check_hssLengths,16
+lms-93be1f,228,pass (12 passed),,25
+lms-57d455,44,pass (2 passed),,17
+lms-2404f3,299,pass (4 passed),,33
+lms-bb7ac4,38,fail (0 passed),check_hssLengths check_parse,18
+lms-7c42df,340,pass (2 passed),,17
+lms-9a5761,51,pass (2 passed),,16
+lms-1bf38a,150,fail (1 passed),check_hssLengths,17
+lms-41a3f4,150,fail (1 passed),check_hssLengths,18
+lms-273b99,69,pass (2 passed),,17
+lms-881e73,261,pass (2 passed),,17
+lms-43c083,252,pass (2 passed),,17
+lms-37f734,246,pass (2 passed),,17
+lms-cd945e,150,fail (1 passed),check_hssLengths,18
+lms-aa371c,136,pass (2 passed),,17
+lms-f2714f,42,fail (0 passed),check_hssLengths check_parse,18
+lms-6027f1,51,pass (2 passed),,17
+lms-8dc96e,261,pass (2 passed),,17
+lms-6838e0,50,fail (0 passed),check_hssLengths check_parse,18
+lms-145885,50,fail (0 passed),check_hssLengths check_parse,18
+lms-ccbaed,252,pass (2 passed),,17
+lms-e7276f,158,fail (1 passed),check_hssLengths,17
+lms-9fb8b5,123,pass (2 passed),,17
+lms-8d41ae,138,fail (1 passed),check_parse,18
+lms-357951,150,fail (1 passed),check_hssLengths,19
+lms-d83ae3,64,pass (2 passed),,17
+lms-cdd0fa,139,fail (1 passed),check_parse,17
+lms-7777b9,279,pass (2 passed),,18
+lms-523938,340,pass (2 passed),,18
+lms-bc12ee,340,pass (2 passed),,18
+lms-006f32,340,pass (2 passed),,17
+lms-3e2734,260,pass (2 passed),,18
+lms-23657d,246,pass (2 passed),,18
+lms-a24c28,67,pass (2 passed),,17

@@ -1,0 +1,7 @@
+target,id,file,line,operator,old,new,status,failed_valid,accepted
+falcon8,falcon8-e33317,src/ZKNOX_falcon_core8.sol,247,comparison,<=,<,ran,,
+falcon8,falcon8-15acbe,src/ZKNOX_falcon_core8.sol,149,constant,96,95,ran,,
+falcon8,falcon8-a0a984,src/ZKNOX_falcon_core8.sol,152,constant,37748736,37748737,ran,,
+falcon8,falcon8-be2738,src/ZKNOX_falcon_core8.sol,181,constant,16,15,ran,,checks:norm_one_above_the_bound
+falcon8,falcon8-3bb196,src/ZKNOX_falcon_core8.sol,188,constant,36867,36866,ran,,
+falcon8,falcon8-9ac437,src/ZKNOX_falcon_core8.sol,195,constant,12289,12288,ran,,

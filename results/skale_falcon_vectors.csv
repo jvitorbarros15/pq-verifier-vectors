@@ -1,0 +1,11 @@
+mutant,run,wrong,wrong_tags
+none,54,0,
+norm_wrap32,54,0,
+s2_norm_dropped,54,0,
+s2_range,54,0,
+key_range,54,0,
+bound_1024,54,0,
+bound_strict,54,0,
+pad_overwrite,54,0,
+reject_5q,54,1,padded
+k3q_equiv,54,0,

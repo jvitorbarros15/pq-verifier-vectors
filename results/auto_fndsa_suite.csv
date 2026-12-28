@@ -1,0 +1,97 @@
+id,suite,failed_tests
+fndsa-b38f1b,fail,test_rejectsMalformedKeysAndSignatures
+fndsa-fdbf7c,fail,test_rejectsMalformedKeysAndSignatures
+fndsa-98c0b8,fail,testFuzz_aFlippedSignatureByteIsRejected test_matchesTheReferenceVerifierOnEveryVector test_rejectsMalformedKeysAndSignatures
+fndsa-7d4a1e,pass,
+fndsa-0e3beb,fail,testFuzz_aFlippedSignatureByteIsRejected test_matchesTheReferenceVerifierOnEveryVector
+fndsa-db2e04,fail,test_decodePublicKey
+fndsa-7ad9c3,pass,
+fndsa-810399,fail,test_decodePublicKey
+fndsa-3b6052,fail,test_decodePublicKey
+fndsa-fe4961,pass,
+fndsa-2e36dc,fail,test_decompressRejectsNegativeZero
+fndsa-5083f6,fail,testFuzz_aFlippedSignatureByteIsRejected test_decompressRejectsTruncationTrailingBitsAndPadding
+fndsa-c959e4,fail,test_decompressRejectsTruncationTrailingBitsAndPadding test_matchesTheReferenceVerifierOnEveryVector
+fndsa-8e7943,fail,test_decompressRejectsTruncationTrailingBitsAndPadding test_matchesTheReferenceVerifierOnEveryVector
+fndsa-a0c30a,fail,test_matchesTheReferenceVerifierOnEveryVector
+fndsa-45ae09,pass,
+fndsa-09f7d7,pass,
+fndsa-46fde0,fail,test_decodePublicKey
+fndsa-e63c15,pass,
+fndsa-53a4d8,pass,
+fndsa-d4dd4c,pass,
+fndsa-132d2c,fail,test_decompressRoundTrips
+fndsa-e2952c,fail,testFuzz_aFlippedSignatureByteIsRejected test_matchesTheReferenceVerifierOnEveryVector test_rejectsMalformedKeysAndSignatures
+fndsa-3e0395,pass,
+fndsa-c18f58,pass,
+fndsa-045820,fail,testFuzz_aFlippedSignatureByteIsRejected test_matchesTheReferenceVerifierOnEveryVector
+fndsa-1b9e24,fail,test_matchesTheReferenceVerifierOnEveryVector
+fndsa-72dd7c,pass,
+fndsa-0234e7,fail,test_decodePublicKey
+fndsa-21437a,fail,test_decompressRoundTrips
+fndsa-a7d3b3,pass,
+fndsa-7d3656,fail,test_rejectsMalformedKeysAndSignatures
+fndsa-6ebd5b,fail,test_decompressRejectsTruncationTrailingBitsAndPadding test_matchesTheReferenceVerifierOnEveryVector
+fndsa-4c1b92,fail,testFuzz_aFlippedSignatureByteIsRejected
+fndsa-0ab305,pass,
+fndsa-447b62,fail,test_decodePublicKey
+fndsa-203ee0,fail,test_rejectsMalformedKeysAndSignatures
+fndsa-c1326a,pass,
+fndsa-00dd6f,pass,
+fndsa-5f2bc4,pass,
+fndsa-7e4dfa,pass,
+fndsa-0123a8,pass,
+fndsa-2e2503,pass,
+fndsa-9faf9f,pass,
+fndsa-7568c4,pass,
+fndsa-c91c86,fail,test_decodePublicKey
+fndsa-86c951,pass,
+fndsa-ce4807,pass,
+fndsa-f86de6,pass,
+fndsa-ba3324,fail,testFuzz_aFlippedSignatureByteIsRejected test_matchesTheReferenceVerifierOnEveryVector
+fndsa-f9053b,pass,
+fndsa-602b03,fail,test_rejectsMalformedKeysAndSignatures
+fndsa-c52098,pass,
+fndsa-4d96f1,pass,
+fndsa-bf93a0,pass,
+fndsa-0030cc,pass,
+fndsa-219899,pass,
+fndsa-143aa3,fail,test_decodePublicKey
+fndsa-b95af2,pass,
+fndsa-7e0214,pass,
+fndsa-829604,fail,test_decodePublicKey
+fndsa-92263c,pass,
+fndsa-f991c6,pass,
+fndsa-d26a0b,pass,
+fndsa-90de8a,pass,
+fndsa-3a5b50,pass,
+fndsa-2a4058,fail,test_decompressRejectsTruncationTrailingBitsAndPadding
+fndsa-310b89,fail,testFuzz_aFlippedSignatureByteIsRejected test_matchesTheReferenceVerifierOnEveryVector
+fndsa-b4ffb0,pass,
+fndsa-47610e,fail,test_decompressRejectsNegativeZero
+fndsa-20d022,fail,test_decodePublicKey
+fndsa-260f9c,fail,testFuzz_aFlippedSignatureByteIsRejected test_decompressRejectsTruncationTrailingBitsAndPadding
+fndsa-9cb7c4,pass,
+fndsa-e5bd06,pass,
+fndsa-efd198,fail,test_decodePublicKey
+fndsa-18b818,fail,test_decodePublicKey
+fndsa-fc6af2,fail,test_decodePublicKey
+fndsa-c5bd81,pass,
+fndsa-16fcaf,pass,
+fndsa-2e9cee,pass,
+fndsa-db9abf,pass,
+fndsa-983124,fail,test_matchesTheReferenceVerifierOnEveryVector
+fndsa-37b66a,pass,
+fndsa-d715e2,fail,test_decodePublicKey
+fndsa-490e35,fail,test_decodePublicKey
+fndsa-ac07bb,fail,test_decompressRejectsTruncationTrailingBitsAndPadding test_matchesTheReferenceVerifierOnEveryVector
+fndsa-99f3fd,fail,test_rejectsMalformedKeysAndSignatures
+fndsa-1c49d8,pass,
+fndsa-7d401a,fail,test_decodePublicKey
+fndsa-16aa54,pass,
+fndsa-d0a875,pass,
+fndsa-21ba51,fail,test_decompressRejectsTruncationTrailingBitsAndPadding test_matchesTheReferenceVerifierOnEveryVector
+fndsa-9322e0,pass,
+fndsa-ea7c4f,pass,
+fndsa-cf1eea,fail,test_decodePublicKey
+fndsa-66731a,pass,

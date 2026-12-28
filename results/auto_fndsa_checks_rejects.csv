@@ -1,0 +1,5 @@
+target,id,file,line,operator,old,new,status,failed_valid,accepted
+fndsa,fndsa-0030cc,src/FNDSA.sol,253,comparison,<=,<,ran,,
+fndsa,fndsa-132d2c,src/FNDSA.sol,141,comparison,"gt(m, 2047)","iszero(lt(m, 2047))",ran,,
+fndsa,fndsa-66731a,src/FNDSA.sol,37,constant,34034726,34034725,ran,,
+fndsa,fndsa-21437a,src/FNDSA.sol,141,constant,2047,2046,ran,,

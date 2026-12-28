@@ -1,0 +1,8 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,norm_wrap32:rejected s2_norm_dropped:rejected 
+norm_wrap32,the squared norm is compared as a 32-bit value,True,False,False,,forgery accepted (true norm 8605348128)
+s2_norm_dropped,the ||s2||^2 half of the norm is left out,True,False,True,test_norm8_random_matches_model test_verify8_all_nist_kat,forgery accepted (true norm 6226863993)
+s2_range,s2 fields >= q are not refused,True,False,False,,
+key_range,key fields >= q are not refused,True,False,False,,
+bound_1024,the Falcon-1024 bound is used,True,False,False,,
+bound_strict,the bound is strict,True,False,False,,

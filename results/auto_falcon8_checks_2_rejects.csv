@@ -1,0 +1,13 @@
+target,id,file,line,operator,old,new,status,failed_valid,accepted
+falcon8,falcon8-e33317,src/ZKNOX_falcon_core8.sol,247,comparison,<=,<,ran,,
+falcon8,falcon8-15acbe,src/ZKNOX_falcon_core8.sol,149,constant,96,95,ran,,
+falcon8,falcon8-a0a984,src/ZKNOX_falcon_core8.sol,152,constant,37748736,37748737,ran,,
+falcon8,falcon8-47ca28,src/ZKNOX_falcon_core8.sol,180,constant,15,14,ran,,"checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800"
+falcon8,falcon8-3bb196,src/ZKNOX_falcon_core8.sol,188,constant,36867,36866,ran,,
+falcon8,falcon8-5fef22,src/ZKNOX_falcon_core8.sol,193,constant,11,12,ran,,
+falcon8,falcon8-896f57,src/ZKNOX_falcon_core8.sol,195,constant,12289,12290,ran,,"checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800"
+falcon8,falcon8-9ac437,src/ZKNOX_falcon_core8.sol,195,constant,12289,12288,ran,,"checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_-5800"
+falcon8,falcon8-0c2bfd,src/ZKNOX_falcon_core8.sol,196,constant,15,14,ran,,
+falcon8,falcon8-a398a8,src/ZKNOX_falcon_core8.sol,196,constant,12289,12290,ran,,
+falcon8,falcon8-bb3535,src/ZKNOX_falcon_core8.sol,197,constant,1,2,ran,,
+falcon8,falcon8-2e2d09,src/ZKNOX_falcon_core8.sol,196,arithmetic,sub,add,ran,,

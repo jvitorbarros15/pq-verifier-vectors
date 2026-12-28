@@ -1,0 +1,17 @@
+scheme,vector,original,mutant
+LMS,msg_unbound,rejects,msg_unbound:work copy not kept
+LMS,root_16bit,rejects,root_16bit:accepts
+HSS,hss_unbound,rejects,hss_unbound:accepts
+HSS,levels_gt,rejects,levels_gt:accepts
+LMS,siglen_ge,rejects,siglen_ge:accepts
+Falcon-512,norm_wrap32,rejects,norm_wrap32:accepts
+Falcon-512,s2_norm_dropped,rejects,s2_norm_dropped:accepts
+Falcon-512,pad_overwrite,rejects,pad_overwrite:accepts
+Falcon-512,reject_5q,rejects,reject_5q:accepts
+Falcon-512,salt_shift,reverts,salt_shift:accepts
+ML-DSA-44,ctx_dropped,rejects,ctx_dropped:work copy not kept
+ML-DSA-44,ctx_len,rejects,ctx_len:accepts ctx_256:accepts
+ML-DSA-44,sig_len,rejects,sig_len:accepts
+ML-DSA-44,hint_order,rejects,hint_order:accepts
+ML-DSA-44,hint_dup,rejects,hint_dup:accepts
+ML-DSA-44,hint_tail,rejects,hint_tail:accepts

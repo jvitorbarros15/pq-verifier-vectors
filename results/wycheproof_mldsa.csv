@@ -1,0 +1,16 @@
+id,change,vectors,wrong,killed,cases
+none,"control, no change",631,0,False,
+p1_ctx_dropped,the context is not hashed,631,6,True,44:3 44:4 65:3 65:4 87:3 87:4
+p1_ctx_len,a context over 255 bytes is not refused (its length byte wraps),631,6,True,44:5 44:140 65:5 65:153 87:5 87:166
+p1_hint_order,hint indices need not increase,631,6,True,44:15 44:18 65:16 65:19 87:18 87:21
+p1_hint_tail,unused hint bytes need not be zero,631,3,True,44:17 65:18 87:20
+p1_sig_len,a signature longer than the set's size is accepted,631,6,True,44:7 44:144 65:7 65:157 87:7 87:170
+p1_z_bound_44,ML-DSA-44 z is not checked against gamma1 - beta,631,37,True,44:81 44:82 44:83 44:84 44:85 44:86 44:87 44:88 44:89 44:90 44:91 44:92 44:94 44:96 44:97 44:98 44:99 44:101 44:102 44:103 44:104 44:105 44:106 44:108 44:109 44:110 44:111 44:112 44:113 44:114 44:115 44:116 44:117 44:118 44:120 44:125 44:126
+p1_ctilde_65,only 32 of ML-DSA-65's 48 c-tilde bytes are compared,631,16,True,65:195 65:196 65:197 65:198 65:199 65:200 65:201 65:202 65:203 65:204 65:205 65:206 65:207 65:208 65:209 65:210
+p2_ctx_len,"a context over 255 bytes is not refused (both paths, natspec adjusted)",631,6,True,44:5 44:140 65:5 65:153 87:5 87:166
+p2_hint_order,hint indices need not increase (dead `first` and doc bullet removed),631,6,True,44:15 44:18 65:16 65:19 87:18 87:21
+p2_hint_tail,unused hint bytes need not be zero (doc bullet removed),631,3,True,44:17 65:18 87:20
+p2_sig_len,a signature longer than the set's size is accepted,631,6,True,44:7 44:144 65:7 65:157 87:7 87:170
+p3_ctx_256,"a 256-byte context is accepted (> 255 became > 256, both paths)",631,6,True,44:5 44:140 65:5 65:153 87:5 87:166
+p3_hint_dup,a hint index may repeat (strictly increasing became non-decreasing),631,3,True,44:18 65:19 87:21
+p3_z_edge,ML-DSA-44: one z lane in four accepts r = 2*gamma1 - beta (262066 became 262067),631,1,True,44:126

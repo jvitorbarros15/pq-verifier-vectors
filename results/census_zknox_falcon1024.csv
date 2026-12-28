@@ -1,0 +1,8 @@
+target,vector,outcome
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,control_valid_32,accepts
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,control_valid_94,accepts
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,control_wrong_msg,rejects
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,norm_wrap32,rejects
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,s2_norm_dropped,rejects
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,probe_s2_plus_q,rejects
+ZKNOX ETHFALCON 78e591f ZKNOX_falcon1024,probe_zero_s2,rejects

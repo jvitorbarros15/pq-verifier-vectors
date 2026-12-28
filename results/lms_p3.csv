@@ -1,0 +1,4 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,levels_gt:rejected siglen_ge:rejected 
+levels_gt,the HSS level count may be lower than the key's (!= became >),True,False,True,test_hssLevelCountMustMatch,forgery accepted
+siglen_ge,an LMS signature may be longer than its layout (!= became <),True,False,True,test_truncatedOrExtendedRejects,forgery accepted

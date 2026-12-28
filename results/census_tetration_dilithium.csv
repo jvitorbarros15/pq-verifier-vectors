@@ -1,0 +1,7 @@
+target,vector,outcome
+Tetration-Lab dilithium-solidity 8ec4419,control_valid,accepts
+Tetration-Lab dilithium-solidity 8ec4419,control_wrong_msg,rejects
+Tetration-Lab dilithium-solidity 8ec4419,sig_len,accepts
+Tetration-Lab dilithium-solidity 8ec4419,hint_order,reverts
+Tetration-Lab dilithium-solidity 8ec4419,hint_dup,reverts
+Tetration-Lab dilithium-solidity 8ec4419,hint_tail,reverts

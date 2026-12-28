@@ -1,0 +1,97 @@
+target,id,file,line,operator,old,new,status,failed_valid,accepted
+fndsa,fndsa-b38f1b,src/FNDSA.sol,49,guard deleted,if (publicKey.length == 0) return false;,,ran,,
+fndsa,fndsa-fdbf7c,src/FNDSA.sol,51,guard deleted,if (!ok || publicKey.length != p.pkBytes) return false;,,ran,,"checks:key_one_byte_shorter,_the_byte_was_zero"
+fndsa,fndsa-98c0b8,src/FNDSA.sol,52,guard deleted,if (signature.length < 1 + SALT_BYTES || uint8(signature[0]) != 0x30 + p.logn) r,,ran,,
+fndsa,fndsa-7d4a1e,src/FNDSA.sol,55,guard deleted,if (!hOk) return false;,,ran,,checks:key_coefficient_of_q
+fndsa,fndsa-0e3beb,src/FNDSA.sol,61,guard deleted,if (!sOk) return false;,,ran,,"checks:second_padding_byte_not_zero checks:signature_ends_before_the_last_coefficients,_which_are_zero"
+fndsa,fndsa-db2e04,src/FNDSA.sol,76,guard deleted,"if (len != (n * 14 + 7) >> 3) return (false, 0);",,ran,,
+fndsa,fndsa-7ad9c3,src/FNDSA.sol,111,guard deleted,"if (len == 0) return (false, 0, 0);",,ran,,
+fndsa,fndsa-810399,src/FNDSA.sol,85,guard deleted,{ ok := 0 },{ },ran,,checks:key_coefficient_of_q
+fndsa,fndsa-3b6052,src/FNDSA.sol,92,guard deleted,{ ok := 0 },{ },ran,,
+fndsa,fndsa-fe4961,src/FNDSA.sol,121,guard deleted,{ ok := 0 },{ },ran,,"checks:signature_ends_before_the_last_coefficients,_which_are_zero"
+fndsa,fndsa-2e36dc,src/FNDSA.sol,146,guard deleted,{ ok := 0 },{ },ran,,
+fndsa,fndsa-5083f6,src/FNDSA.sol,156,guard deleted,{ ok := 0 },{ },ran,,
+fndsa,fndsa-c959e4,src/FNDSA.sol,160,guard deleted,{ ok := 0 },{ },ran,,
+fndsa,fndsa-8e7943,src/FNDSA.sol,163,guard deleted,{ ok := 0 },{ },ran,,checks:second_padding_byte_not_zero
+fndsa,fndsa-a0c30a,src/FNDSA.sol,131,guard deleted, ok := 0,,ran,,checks:signature_cut_before_the_closing_bit_of_the_last_coefficient
+fndsa,fndsa-45ae09,src/FNDSA.sol,142,guard deleted, ok := 0,,ran,,checks:coefficient_of_2048_without_its_closing_bit
+fndsa,fndsa-602b03,src/FNDSA.sol,37,comparison,==,<=,ran,,checks:key_header_8
+fndsa,fndsa-d26a0b,src/FNDSA.sol,38,comparison,==,<=,ran,,
+fndsa,fndsa-4d96f1,src/FNDSA.sol,38,comparison,==,>=,ran,,
+fndsa,fndsa-72dd7c,src/FNDSA.sol,49,comparison,==,<=,ran,,
+fndsa,fndsa-99f3fd,src/FNDSA.sol,51,comparison,!=,<,ran,,
+fndsa,fndsa-a7d3b3,src/FNDSA.sol,51,comparison,!=,>,ran,,"checks:key_one_byte_shorter,_the_byte_was_zero"
+fndsa,fndsa-f991c6,src/FNDSA.sol,52,comparison,<,<=,ran,,
+fndsa,fndsa-4c1b92,src/FNDSA.sol,52,comparison,!=,<,ran,,
+fndsa,fndsa-ba3324,src/FNDSA.sol,52,comparison,!=,>,ran,,
+fndsa,fndsa-1b9e24,src/FNDSA.sol,59,comparison,==,<=,ran,,
+fndsa,fndsa-16fcaf,src/FNDSA.sol,59,comparison,==,>=,ran,,
+fndsa,fndsa-0ab305,src/FNDSA.sol,76,comparison,!=,<,ran,,
+fndsa,fndsa-0234e7,src/FNDSA.sol,76,comparison,!=,>,ran,,
+fndsa,fndsa-ce4807,src/FNDSA.sol,111,comparison,==,<=,ran,,
+fndsa,fndsa-09f7d7,src/FNDSA.sol,194,comparison,==,>=,ran,,
+fndsa,fndsa-c1326a,src/FNDSA.sol,203,comparison,<,<=,ran,,
+fndsa,fndsa-0030cc,src/FNDSA.sol,253,comparison,<=,<,ran,"checks:accept:_norm_on_the_bound,_one_coefficient_of_s1_is_5800",
+fndsa,fndsa-b95af2,src/FNDSA.sol,80,comparison,"lt(u, n)","iszero(gt(u, n))",ran,,
+fndsa,fndsa-fc6af2,src/FNDSA.sol,85,comparison,"lt(x, Q)","iszero(gt(x, Q))",ran,,checks:key_coefficient_of_q
+fndsa,fndsa-5f2bc4,src/FNDSA.sol,120,comparison,"lt(v, len)","iszero(gt(v, len))",ran,,
+fndsa,fndsa-37b66a,src/FNDSA.sol,130,comparison,"lt(v, len)","iszero(gt(v, len))",ran,,
+fndsa,fndsa-132d2c,src/FNDSA.sol,141,comparison,"gt(m, 2047)","iszero(lt(m, 2047))",ran,,
+fndsa,fndsa-d4dd4c,src/FNDSA.sol,162,comparison,"lt(v, len)","iszero(gt(v, len))",ran,,
+fndsa,fndsa-9faf9f,src/FNDSA.sol,249,comparison,"gt(s1, 6144)","iszero(lt(s1, 6144))",ran,,
+fndsa,fndsa-0123a8,src/FNDSA.sol,25,constant,61445,61444,ran,checks:accept:_a_sample_of_5q_-_1,
+fndsa,fndsa-2e2503,src/FNDSA.sol,37,constant,512,513,ran,,
+fndsa,fndsa-219899,src/FNDSA.sol,37,constant,512,511,ran,,
+fndsa,fndsa-3a5b50,src/FNDSA.sol,37,constant,34034726,34034727,ran,,"checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_-5800"
+fndsa,fndsa-66731a,src/FNDSA.sol,37,constant,34034726,34034725,ran,"checks:accept:_norm_on_the_bound,_one_coefficient_of_s1_is_5800",
+fndsa,fndsa-2e9cee,src/FNDSA.sol,38,constant,1024,1025,ran,,
+fndsa,fndsa-9cb7c4,src/FNDSA.sol,38,constant,1024,1023,ran,,
+fndsa,fndsa-e63c15,src/FNDSA.sol,38,constant,70265242,70265243,ran,,
+fndsa,fndsa-b4ffb0,src/FNDSA.sol,38,constant,70265242,70265241,ran,,
+fndsa,fndsa-7d3656,src/FNDSA.sol,49,constant,0,1,ran,,
+fndsa,fndsa-c18f58,src/FNDSA.sol,52,constant,1,2,ran,,
+fndsa,fndsa-90de8a,src/FNDSA.sol,52,constant,1,0,ran,,
+fndsa,fndsa-d0a875,src/FNDSA.sol,76,constant,7,6,ran,,
+fndsa,fndsa-3e0395,src/FNDSA.sol,76,constant,0,1,ran,,
+fndsa,fndsa-9322e0,src/FNDSA.sol,79,constant,1,2,ran,,
+fndsa,fndsa-bf93a0,src/FNDSA.sol,84,constant,7,6,ran,,
+fndsa,fndsa-d715e2,src/FNDSA.sol,85,constant,0,1,ran,,checks:key_coefficient_of_q
+fndsa,fndsa-143aa3,src/FNDSA.sol,91,constant,0,1,ran,,
+fndsa,fndsa-20d022,src/FNDSA.sol,91,constant,1,2,ran,,
+fndsa,fndsa-7d401a,src/FNDSA.sol,91,constant,1,0,ran,,
+fndsa,fndsa-490e35,src/FNDSA.sol,92,constant,1,2,ran,,
+fndsa,fndsa-829604,src/FNDSA.sol,92,constant,1,0,ran,,
+fndsa,fndsa-18b818,src/FNDSA.sol,92,constant,1,2,ran,,
+fndsa,fndsa-46fde0,src/FNDSA.sol,92,constant,1,0,ran,,
+fndsa,fndsa-cf1eea,src/FNDSA.sol,92,constant,0,1,ran,,
+fndsa,fndsa-e5bd06,src/FNDSA.sol,111,constant,0,1,ran,,
+fndsa,fndsa-92263c,src/FNDSA.sol,111,constant,0,1,ran,,
+fndsa,fndsa-db9abf,src/FNDSA.sol,111,constant,0,1,ran,,
+fndsa,fndsa-7e0214,src/FNDSA.sol,116,constant,0,1,ran,,
+fndsa,fndsa-16aa54,src/FNDSA.sol,121,constant,0,1,ran,,"checks:signature_ends_before_the_last_coefficients,_which_are_zero"
+fndsa,fndsa-7e4dfa,src/FNDSA.sol,128,constant,1,2,ran,,
+fndsa,fndsa-983124,src/FNDSA.sol,131,constant,0,1,ran,,checks:signature_cut_before_the_closing_bit_of_the_last_coefficient
+fndsa,fndsa-f9053b,src/FNDSA.sol,134,constant,8,9,ran,,
+fndsa,fndsa-53a4d8,src/FNDSA.sol,141,constant,2047,2048,ran,,
+fndsa,fndsa-21437a,src/FNDSA.sol,141,constant,2047,2046,ran,,
+fndsa,fndsa-c5bd81,src/FNDSA.sol,142,constant,0,1,ran,,checks:coefficient_of_2048_without_its_closing_bit
+fndsa,fndsa-47610e,src/FNDSA.sol,146,constant,0,1,ran,,
+fndsa,fndsa-2a4058,src/FNDSA.sol,156,constant,1,2,ran,checks:accept:_one_coefficient_of_s1_is_5800,
+fndsa,fndsa-260f9c,src/FNDSA.sol,156,constant,0,1,ran,,
+fndsa,fndsa-ac07bb,src/FNDSA.sol,160,constant,0,1,ran,,
+fndsa,fndsa-6ebd5b,src/FNDSA.sol,162,constant,1,2,ran,,checks:second_padding_byte_not_zero
+fndsa,fndsa-00dd6f,src/FNDSA.sol,163,constant,0,1,ran,,
+fndsa,fndsa-21ba51,src/FNDSA.sol,163,constant,0,1,ran,,checks:second_padding_byte_not_zero
+fndsa,fndsa-f86de6,src/FNDSA.sol,181,constant,1,2,ran,,
+fndsa,fndsa-7568c4,src/FNDSA.sol,185,constant,40,41,ran,,
+fndsa,fndsa-310b89,src/FNDSA.sol,243,constant,1,0,ran,,"checks:a_sample_of_5q_kept checks:norm_just_above_2^32 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_-5800"
+fndsa,fndsa-c52098,src/FNDSA.sol,247,constant,0,1,ran,,"checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_-5800"
+fndsa,fndsa-1c49d8,src/FNDSA.sol,247,constant,1,2,ran,,"checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_-5800"
+fndsa,fndsa-ea7c4f,src/FNDSA.sol,249,constant,6144,6145,ran,,
+fndsa,fndsa-86c951,src/FNDSA.sol,249,constant,6144,6143,ran,,
+fndsa,fndsa-203ee0,src/FNDSA.sol,51,logic,||,&&,ran,,"checks:key_one_byte_shorter,_the_byte_was_zero"
+fndsa,fndsa-e2952c,src/FNDSA.sol,52,logic,||,&&,ran,,
+fndsa,fndsa-efd198,src/FNDSA.sol,91,arithmetic,add,sub,ran,,
+fndsa,fndsa-c91c86,src/FNDSA.sol,91,arithmetic,sub,add,ran,,
+fndsa,fndsa-447b62,src/FNDSA.sol,92,arithmetic,sub,add,ran,,
+fndsa,fndsa-045820,src/FNDSA.sol,247,arithmetic,add,sub,ran,,"checks:a_sample_of_5q_kept checks:norm_just_above_2^32 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_5800 checks:norm_one_above_the_bound,_one_coefficient_of_s1_is_-5800"

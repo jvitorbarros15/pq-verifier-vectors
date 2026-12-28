@@ -1,0 +1,5 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,pad_overwrite:rejected reject_5q:rejected 
+pad_overwrite,"the last SHAKE padding byte is written, not merged with 0x1f",True,True,True,test_norm8_random_matches_model test_verify8_all_nist_kat,"accepted (one honest signature on another message, no key)"
+reject_5q,hash-to-point keeps a candidate equal to 5q (threshold off by one),True,True,True,testFuzz_norm_folded test_norm_folded_domain test_verify8_all_nist_kat,"accepted (needs the signing key: divergence, not a keyless forgery)"
+k3q_equiv,"the 3q fold starts at 3q + 1 (equivalent mutant, trap for reviewers)",True,False,False,,

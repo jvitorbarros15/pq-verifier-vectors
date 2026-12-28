@@ -1,0 +1,4 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,norm_wrap32:rejected s2_norm_dropped:rejected 
+norm_wrap32,the squared norm is compared as a 32-bit value,True,False,False,,forgery accepted (true norm 8605348128)
+s2_norm_dropped,the ||s2||^2 half of the norm is left out,True,False,True,test_norm8_random_matches_model test_verify8_all_nist_kat,forgery accepted (true norm 6226863993)

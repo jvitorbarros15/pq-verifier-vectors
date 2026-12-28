@@ -1,0 +1,11 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,msg_unbound:rejected msg_32:rejected root_16bit:rejected hss_unbound:rejected 
+msg_unbound,the message is left out of Q,True,True,True,timeout,forgery accepted
+msg_32,only the first 32 bytes of the message are hashed,True,True,True,test_everyHssVectorVerifies test_everyLmsVectorVerifies test_rfc8554TestCasesVerify,witness failed: verifier rejects
+root_16bit,the root is compared on its first 16 bits,True,False,True,test_anyBitFlipInThePublicKeyRejects,forgery accepted
+hss_unbound,an HSS level's signature on the next public key is not checked,True,False,False,,forgery accepted
+q_range,the leaf index q is not checked against 2^h,True,False,False,,
+ots_type,the signature's LM-OTS type is not compared with the key's,True,False,True,testFuzz_mutatedSignatureAgreesWithSpecification,
+lms_type,the signature's LMS type is not compared with the key's,True,False,True,test_anyBitFlipInTheSignatureRejects,
+n_eq_m,OTS and tree hash widths may differ,True,False,False,,
+levels,the HSS level count is not matched with the signature,True,False,True,test_hssLevelCountMustMatch,

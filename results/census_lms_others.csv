@@ -1,0 +1,24 @@
+target,vector,outcome
+KBryan LmsVerifier 3744fc8,msg_unbound,rejects
+KBryan LmsVerifier 3744fc8,root_16bit,rejects
+KBryan LmsVerifier 3744fc8,hss_unbound,rejects
+KBryan LmsVerifier 3744fc8,levels_gt,rejects
+KBryan LmsVerifier 3744fc8,siglen_ge,rejects
+KBryan LmsVerifier 3744fc8,control_valid_hss,accepts
+KBryan LmsVerifier 3744fc8,control_valid_lms,accepts
+Atlas3DSS LmsVerifier bf6cdfb,control_valid,accepts
+Atlas3DSS LmsVerifier bf6cdfb,msg_unbound,rejects
+Atlas3DSS LmsVerifier bf6cdfb,root_16bit,rejects
+Atlas3DSS LmsVerifier bf6cdfb,siglen_ge,rejects
+Atlas3DSS LmsVerifier bf6cdfb,probe_truncated,rejects
+Atlas3DSS LmsVerifier bf6cdfb,probe_leaf_out_of_range,rejects
+Atlas3DSS LmsVerifier bf6cdfb,probe_ots_type,rejects
+Atlas3DSS LmsVerifier bf6cdfb,probe_lms_type,rejects
+ColdAI LMS 98e0c6d,control_valid,accepts
+ColdAI LMS 98e0c6d,msg_unbound,rejects
+ColdAI LMS 98e0c6d,root_16bit,rejects
+ColdAI LMS 98e0c6d,siglen_ge,rejects
+ColdAI LMS 98e0c6d,probe_truncated,rejects
+ColdAI LMS 98e0c6d,probe_leaf_out_of_range,rejects
+ColdAI LMS 98e0c6d,probe_ots_type,rejects
+ColdAI LMS 98e0c6d,probe_lms_type,rejects

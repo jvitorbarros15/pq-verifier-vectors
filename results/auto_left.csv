@@ -1,0 +1,147 @@
+target,id,file,line,old,new,cls,why
+lms,lms-dc6a28,src/LMS.sol,64,if (publicKey.length < 4) return false;,,redundant,a later length or parameter check rejects the same inputs
+lms,lms-18c2e6,src/LMS.sol,67,if (signature.length < 4) return false;,,redundant,a later length or parameter check rejects the same inputs
+lms,lms-1315bf,src/LMS.sol,76,if (!okSig || signature.length < off + sigLen) return false;,,redundant,a later length or parameter check rejects the same inputs
+lms,lms-8b95f8,src/LMS.sol,80,if (!okPub || signature.length < off + pubLen) return false;,,redundant,a later length or parameter check rejects the same inputs
+lms,lms-6f27fa,src/LMS.sol,123,"if (pubLen < 8) return (false, lay);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-7d25cd,src/LMS.sol,127,"if (!known) return (false, lay);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-3fc292,src/LMS.sol,130,"if (sigLen < 8) return (false, lay);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-d7c62d,src/LMS.sol,134,"if (!known) return (false, lay);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-0a415e,src/LMS.sol,136,"if (sigLen < 12 + otsLen) return (false, lay);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-aa4ef8,src/LMS.sol,146,"if (sig.length < off + 8) return (false, 0);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-b48398,src/LMS.sol,148,"if (!okOts) return (false, 0);",,redundant,a later length or parameter check rejects the same inputs
+lms,lms-1abd33,src/LMS.sol,64,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-443a6b,src/LMS.sol,67,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-f8f131,src/LMS.sol,76,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-1f7628,src/LMS.sol,80,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-0af889,src/LMS.sol,123,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-61f8b4,src/LMS.sol,130,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-3d1504,src/LMS.sol,136,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-aa87f5,src/LMS.sol,146,<,<=,redundant,a later length or parameter check rejects the same inputs
+lms,lms-6ab9a6,src/LMS.sol,183,==,<=,equivalent,branch reached only when the index is at least n
+lms,lms-b14d01,src/LMS.sol,267,<,<=,equivalent,an extra chain step written past the hashed range
+lms,lms-57d455,src/LMS.sol,44,0,1,equivalent,"a value returned with false, never read"
+lms,lms-b57e10,src/LMS.sol,44,0,1,equivalent,"a value returned with false, never read"
+lms,lms-6eae45,src/LMS.sol,44,0,1,equivalent,"a value returned with false, never read"
+lms,lms-f313fb,src/LMS.sol,44,0,1,equivalent,"a value returned with false, never read"
+lms,lms-46eeac,src/LMS.sol,50,10,9,equivalent,type 9 is caught by the branch before
+lms,lms-9a5761,src/LMS.sol,51,0,1,equivalent,"a value returned with false, never read"
+lms,lms-6027f1,src/LMS.sol,51,0,1,equivalent,"a value returned with false, never read"
+lms,lms-c82628,src/LMS.sol,64,4,5,redundant,a later length or parameter check rejects the same inputs
+lms,lms-d83ae3,src/LMS.sol,64,4,3,redundant,a later length or parameter check rejects the same inputs
+lms,lms-0ff491,src/LMS.sol,66,1,0,redundant,a later length or parameter check rejects the same inputs
+lms,lms-a24c28,src/LMS.sol,67,4,5,redundant,a later length or parameter check rejects the same inputs
+lms,lms-b9ca1a,src/LMS.sol,67,4,3,redundant,a later length or parameter check rejects the same inputs
+lms,lms-359a3f,src/LMS.sol,123,8,9,redundant,a later length or parameter check rejects the same inputs
+lms,lms-9fb8b5,src/LMS.sol,123,8,7,redundant,a later length or parameter check rejects the same inputs
+lms,lms-01c665,src/LMS.sol,130,8,9,redundant,a later length or parameter check rejects the same inputs
+lms,lms-20b533,src/LMS.sol,130,8,7,redundant,a later length or parameter check rejects the same inputs
+lms,lms-16848d,src/LMS.sol,136,12,13,redundant,a later length or parameter check rejects the same inputs
+lms,lms-aa371c,src/LMS.sol,136,12,11,redundant,a later length or parameter check rejects the same inputs
+lms,lms-d31bfc,src/LMS.sol,146,8,9,redundant,a later length or parameter check rejects the same inputs
+lms,lms-8398a2,src/LMS.sol,146,8,7,redundant,a later length or parameter check rejects the same inputs
+lms,lms-4d1930,src/LMS.sol,171,0,1,equivalent,"argument read only past n bytes, never reached in the checksum"
+lms,lms-93be1f,src/LMS.sol,228,32,33,equivalent,"output size of the SHA-256 call, which returns 32 bytes"
+lms,lms-a7e26e,src/LMS.sol,228,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-01835b,src/LMS.sol,228,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-37f734,src/LMS.sol,246,32,33,equivalent,size of a scratch allocation
+lms,lms-f7cee9,src/LMS.sol,246,32,31,equivalent,size of a scratch allocation
+lms,lms-ccbaed,src/LMS.sol,252,32,33,equivalent,"output size of the SHA-256 call, which returns 32 bytes"
+lms,lms-796526,src/LMS.sol,252,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-43c083,src/LMS.sol,252,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-ed2bd0,src/LMS.sol,260,32,33,equivalent,size of a scratch allocation
+lms,lms-3e2734,src/LMS.sol,260,32,31,equivalent,size of a scratch allocation
+lms,lms-881e73,src/LMS.sol,261,23,24,equivalent,size of a scratch allocation
+lms,lms-8dc96e,src/LMS.sol,261,23,22,equivalent,size of a scratch allocation
+lms,lms-368bfd,src/LMS.sol,261,64,65,equivalent,size of a scratch allocation
+lms,lms-372dfd,src/LMS.sol,261,64,63,equivalent,size of a scratch allocation
+lms,lms-4b67d7,src/LMS.sol,279,32,33,equivalent,"output size of the SHA-256 call, which returns 32 bytes"
+lms,lms-1a422c,src/LMS.sol,279,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-7777b9,src/LMS.sol,279,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-a3be1a,src/LMS.sol,299,32,33,equivalent,"output size of the SHA-256 call, which returns 32 bytes"
+lms,lms-2404f3,src/LMS.sol,299,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-2a9706,src/LMS.sol,299,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-2456ab,src/LMS.sol,315,32,33,equivalent,"output size of the SHA-256 call, which returns 32 bytes"
+lms,lms-5e1258,src/LMS.sol,315,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-9c6317,src/LMS.sol,315,0,1,equivalent,"revert data of a SHA-256 call, which does not fail"
+lms,lms-3f9eb1,src/LMS.sol,335,128,127,equivalent,bits of I that a later store overwrites
+lms,lms-575293,src/LMS.sol,335,1,2,equivalent,bits of I that a later store overwrites
+lms,lms-47dd13,src/LMS.sol,340,22,23,equivalent,size of a scratch allocation
+lms,lms-bc12ee,src/LMS.sol,340,22,21,equivalent,size of a scratch allocation
+lms,lms-960ab2,src/LMS.sol,340,64,65,equivalent,size of a scratch allocation
+lms,lms-523938,src/LMS.sol,340,64,63,equivalent,size of a scratch allocation
+lms,lms-7c42df,src/LMS.sol,340,32,33,equivalent,size of a scratch allocation
+lms,lms-006f32,src/LMS.sol,340,32,31,equivalent,size of a scratch allocation
+lms,lms-50081e,src/LMS.sol,80,+,-,redundant,a later length or parameter check rejects the same inputs
+lms,lms-23657d,src/LMS.sol,246,+,-,equivalent,size of a scratch allocation
+lms,lms-7a7b8c,src/LMS.sol,340,+,-,equivalent,size of a scratch allocation
+lms,lms-9ce874,src/LMS.sol,76,||,&&,redundant,a later length or parameter check rejects the same inputs
+lms,lms-cc01fe,src/LMS.sol,80,||,&&,redundant,a later length or parameter check rejects the same inputs
+fndsa,fndsa-7ad9c3,src/FNDSA.sol,111,"if (len == 0) return (false, 0, 0);",,redundant,a later length check or the decoder rejects the same inputs
+fndsa,fndsa-d26a0b,src/FNDSA.sol,38,==,<=,Falcon-1024 only,parameters of Falcon-1024; the vectors are Falcon-512
+fndsa,fndsa-4d96f1,src/FNDSA.sol,38,==,>=,Falcon-1024 only,parameters of Falcon-1024; the vectors are Falcon-512
+fndsa,fndsa-72dd7c,src/FNDSA.sol,49,==,<=,equivalent,the same test on an unsigned value
+fndsa,fndsa-f991c6,src/FNDSA.sol,52,<,<=,redundant,a later length check or the decoder rejects the same inputs
+fndsa,fndsa-0ab305,src/FNDSA.sol,76,!=,<,redundant,a later length check or the decoder rejects the same inputs
+fndsa,fndsa-ce4807,src/FNDSA.sol,111,==,<=,equivalent,the same test on an unsigned value
+fndsa,fndsa-09f7d7,src/FNDSA.sol,194,==,>=,equivalent,the counter never passes n
+fndsa,fndsa-c1326a,src/FNDSA.sol,203,<,<=,equivalent,the counter never passes n
+fndsa,fndsa-b95af2,src/FNDSA.sol,80,"lt(u, n)","iszero(gt(u, n))",stricter only,can only add a rejection (for 249 the norm only grows)
+fndsa,fndsa-5f2bc4,src/FNDSA.sol,120,"lt(v, len)","iszero(gt(v, len))",reads past the input,reads one byte past the signature body
+fndsa,fndsa-37b66a,src/FNDSA.sol,130,"lt(v, len)","iszero(gt(v, len))",reads past the input,reads one byte past the signature body
+fndsa,fndsa-d4dd4c,src/FNDSA.sol,162,"lt(v, len)","iszero(gt(v, len))",stricter only,can only add a rejection (for 249 the norm only grows)
+fndsa,fndsa-9faf9f,src/FNDSA.sol,249,"gt(s1, 6144)","iszero(lt(s1, 6144))",stricter only,can only add a rejection (for 249 the norm only grows)
+fndsa,fndsa-2e2503,src/FNDSA.sol,37,512,513,equivalent,p.n is never read
+fndsa,fndsa-219899,src/FNDSA.sol,37,512,511,equivalent,p.n is never read
+fndsa,fndsa-2e9cee,src/FNDSA.sol,38,1024,1025,Falcon-1024 only,parameters of Falcon-1024; the vectors are Falcon-512
+fndsa,fndsa-9cb7c4,src/FNDSA.sol,38,1024,1023,Falcon-1024 only,parameters of Falcon-1024; the vectors are Falcon-512
+fndsa,fndsa-e63c15,src/FNDSA.sol,38,70265242,70265243,Falcon-1024 only,parameters of Falcon-1024; the vectors are Falcon-512
+fndsa,fndsa-b4ffb0,src/FNDSA.sol,38,70265242,70265241,Falcon-1024 only,parameters of Falcon-1024; the vectors are Falcon-512
+fndsa,fndsa-c18f58,src/FNDSA.sol,52,1,2,redundant,a later length check or the decoder rejects the same inputs
+fndsa,fndsa-90de8a,src/FNDSA.sol,52,1,0,redundant,a later length check or the decoder rejects the same inputs
+fndsa,fndsa-d0a875,src/FNDSA.sol,76,7,6,equivalent,the same length for n divisible by 8
+fndsa,fndsa-3e0395,src/FNDSA.sol,76,0,1,equivalent,"a value returned with false, never read"
+fndsa,fndsa-9322e0,src/FNDSA.sol,79,1,2,equivalent,any non-zero value is true
+fndsa,fndsa-bf93a0,src/FNDSA.sol,84,7,6,equivalent,"the offset is even, so bit 0 is never set"
+fndsa,fndsa-e5bd06,src/FNDSA.sol,111,0,1,equivalent,"a value returned with false, never read"
+fndsa,fndsa-92263c,src/FNDSA.sol,111,0,1,equivalent,"a value returned with false, never read"
+fndsa,fndsa-db9abf,src/FNDSA.sol,111,0,1,equivalent,"a value returned with false, never read"
+fndsa,fndsa-7e0214,src/FNDSA.sol,116,0,1,equivalent,the extra bit leaves the 16-bit window before it is read
+fndsa,fndsa-7e4dfa,src/FNDSA.sol,128,1,2,equivalent,any non-zero value is true
+fndsa,fndsa-f9053b,src/FNDSA.sol,134,8,9,equivalent,proved by exhaustion (refill_equiv.py): the refill starts from an empty buffer
+fndsa,fndsa-f86de6,src/FNDSA.sol,181,1,2,equivalent,extra hash coefficients that are never read
+fndsa,fndsa-7568c4,src/FNDSA.sol,185,40,41,equivalent,the extra byte is overwritten by the message
+fndsa,fndsa-ea7c4f,src/FNDSA.sol,249,6144,6145,stricter only,can only add a rejection (for 249 the norm only grows)
+fndsa,fndsa-86c951,src/FNDSA.sol,249,6144,6143,stricter only,can only add a rejection (for 249 the norm only grows)
+falcon8,falcon8-02849e,src/ZKNOX_falcon_core8.sol,59,if (!ok) revert HelperCallFailed();,,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-0ff35a,src/ZKNOX_falcon_core8.sol,246,if (s2.length != 32 || ntth.length != 32) return false;,,redundant,the entry contract checks both lengths first
+falcon8,falcon8-fb14e7,src/ZKNOX_falcon_core8.sol,144,==,<=,redundant,s1 always has 32 words
+falcon8,falcon8-bf4f74,src/ZKNOX_falcon_core8.sol,144,==,>=,redundant,s1 always has 32 words
+falcon8,falcon8-cdda7f,src/ZKNOX_falcon_core8.sol,212,==,>=,equivalent,the counter never passes the length
+falcon8,falcon8-60b4f2,src/ZKNOX_falcon_core8.sol,229,!=,>,equivalent,the same test on an unsigned value
+falcon8,falcon8-98d107,src/ZKNOX_falcon_core8.sol,231,!=,>,equivalent,the same test on an unsigned value
+falcon8,falcon8-d4d877,src/ZKNOX_falcon_core8.sol,246,!=,<,redundant,the entry contract checks both lengths first
+falcon8,falcon8-23023d,src/ZKNOX_falcon_core8.sol,246,!=,>,redundant,the entry contract checks both lengths first
+falcon8,falcon8-82afd6,src/ZKNOX_falcon_core8.sol,246,!=,<,redundant,the entry contract checks both lengths first
+falcon8,falcon8-2b71ab,src/ZKNOX_falcon_core8.sol,246,!=,>,redundant,the entry contract checks both lengths first
+falcon8,falcon8-1dc667,src/ZKNOX_falcon_core8.sol,57,"eq(returndatasize(), 800)","iszero(gt(returndatasize(), 800))",helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-75d839,src/ZKNOX_falcon_core8.sol,57,"eq(returndatasize(), 800)","iszero(lt(returndatasize(), 800))",helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-d0b1c8,src/ZKNOX_falcon_core8.sol,185,"gt(add(i, cnt), len)","iszero(lt(add(i, cnt), len))",equivalent,the counter never passes the length
+falcon8,falcon8-04f832,src/ZKNOX_falcon_core8.sol,206,"eq(i, len)","iszero(lt(i, len))",equivalent,the counter never passes the length
+falcon8,falcon8-6db12a,src/ZKNOX_falcon_core8.sol,56,800,801,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-5eb080,src/ZKNOX_falcon_core8.sol,104,136,137,equivalent,buffer size or a uniform shift of the buffer
+falcon8,falcon8-9d6369,src/ZKNOX_falcon_core8.sol,107,32,31,equivalent,buffer size or a uniform shift of the buffer
+falcon8,falcon8-fba07f,src/ZKNOX_falcon_core8.sol,117,801,802,equivalent,the replicated path is never taken
+falcon8,falcon8-60acaa,src/ZKNOX_falcon_core8.sol,117,801,800,equivalent,the replicated path is never taken
+falcon8,falcon8-f10f9f,src/ZKNOX_falcon_core8.sol,146,28,29,equivalent,buffer size or a uniform shift of the buffer
+falcon8,falcon8-41d418,src/ZKNOX_falcon_core8.sol,149,96,97,equivalent,buffer size or a uniform shift of the buffer
+falcon8,falcon8-79b73a,src/ZKNOX_falcon_core8.sol,178,0,1,equivalent,bit 0 of b is always zero
+falcon8,falcon8-f9269e,src/ZKNOX_falcon_core8.sol,193,11,10,equivalent,proved by exhaustion: same result on every field value
+falcon8,falcon8-0f1069,src/ZKNOX_falcon_core8.sol,246,||,&&,redundant,the entry contract checks both lengths first
+falcon8,falcon8-0e6630,src/ZKNOX_falcon8.sol,45,if (f1600Helper.codehash != F1600_CODEHASH) revert BadHelper();,,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-a52b3f,src/ZKNOX_falcon8.sol,30,!=,>,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-996a9d,src/ZKNOX_falcon8.sol,45,!=,<,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-186fd4,src/ZKNOX_falcon8.sol,45,!=,>,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-23f8ae,src/ZKNOX_falcon8.sol,49,!=,>,reads past the input,"a key of 31 words, completed with zeros past the calldata"
+falcon8,falcon8-a22888,src/ZKNOX_falcon8.sol,56,1024,1025,helper contract,"integrity or failure of the hash helper, not of the input"
+falcon8,falcon8-b7a309,src/ZKNOX_falcon8.sol,57,1024,1025,helper contract,"integrity or failure of the hash helper, not of the input"

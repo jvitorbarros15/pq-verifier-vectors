@@ -1,0 +1,4 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,hss_unbound:rejected root_16bit:rejected 
+hss_unbound,an HSS level's signature on the next public key is not checked,True,False,False,,forgery accepted
+root_16bit,the root is compared on its first 16 bits,True,False,True,test_anyBitFlipInThePublicKeyRejects,forgery accepted

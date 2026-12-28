@@ -1,0 +1,114 @@
+target,id,operator,effect,by_reject,by_accept,checks
+lms,lms-b4106e,guard deleted,structure,True,False,"HSS, nine levels"
+lms,lms-a5605d,guard deleted,structure,True,False,"HSS, fewer levels than the key says; HSS, more levels than the key says"
+lms,lms-b0a18c,guard deleted,content,True,False,"HSS, middle signature broken; HSS, public key one byte longer; HSS, upper signature broken"
+lms,lms-1753b7,guard deleted,encoding,True,False,"HSS, public key one byte longer; public key one byte longer; public key one byte shorter, the byte was zero"
+lms,lms-e10053,guard deleted,structure,True,False,one-time type above the key's; one-time type differs from the key's
+lms,lms-78085e,guard deleted,structure,True,False,tree type below the key's; tree type differs from the key's
+lms,lms-fe38dc,guard deleted,structure,True,False,"HSS, signature one byte longer; leaf number 2^h; signature one byte longer; signature one byte shorter, the byte was zero"
+lms,lms-b8c99d,guard deleted,structure,True,False,24-byte one-time hash in a 32-byte tree; 32-byte one-time hash in a 24-byte tree
+lms,lms-c70285,guard deleted,structure,True,False,"24-byte one-time hash in a 32-byte tree; 32-byte one-time hash in a 24-byte tree; HSS, signature one byte longer; leaf number 2^h; signature one byte longer; signature one byte shorter, the byte was zero; tree type below the key's; tree type differs from the key's"
+lms,lms-de7450,comparison,structure,True,False,one-time type 0 laid out as type 1
+lms,lms-471b16,comparison,structure,True,False,one-time type 0 laid out as type 2
+lms,lms-bb7ac4,comparison,structure,True,False,one-time type 0 laid out as type 3
+lms,lms-98e67c,comparison,structure,True,False,one-time type 0 laid out as type 4
+lms,lms-74ecb1,comparison,structure,True,False,one-time type 0 laid out as type 5
+lms,lms-79e714,comparison,structure,True,False,one-time type 0 laid out as type 6
+lms,lms-f2714f,comparison,structure,True,False,one-time type 0 laid out as type 7
+lms,lms-321b6c,comparison,structure,True,False,one-time type 0 laid out as type 8
+lms,lms-eca076,comparison,structure,True,False,one-time type 9 laid out as type 8
+lms,lms-ab5867,comparison,valid rejected,False,True,"accept: HSS, eight levels"
+lms,lms-a8079b,comparison,structure,True,False,"HSS, more levels than the key says"
+lms,lms-273b99,comparison,structure,True,False,"HSS, fewer levels than the key says"
+lms,lms-9f4413,comparison,encoding,True,False,"HSS, public key one byte longer; public key one byte longer"
+lms,lms-c5ac4b,comparison,encoding,True,False,"public key one byte shorter, the byte was zero"
+lms,lms-e7ec49,comparison,structure,True,False,one-time type above the key's
+lms,lms-7f05f8,comparison,structure,True,False,one-time type differs from the key's
+lms,lms-38a2d2,comparison,structure,True,False,tree type differs from the key's
+lms,lms-a2ae01,comparison,structure,True,False,tree type below the key's
+lms,lms-fe4882,comparison,structure,True,False,leaf number 2^h
+lms,lms-8d41ae,comparison,encoding,True,False,"HSS, signature one byte longer; signature one byte longer"
+lms,lms-220cdc,comparison,encoding,True,False,"signature one byte shorter, the byte was zero"
+lms,lms-cdd0fa,comparison,structure,True,False,32-byte one-time hash in a 24-byte tree
+lms,lms-6f3674,comparison,structure,True,False,24-byte one-time hash in a 32-byte tree
+lms,lms-98f633,comparison,content,True,False,"HSS, middle signature broken; HSS, upper signature broken; first chain value; key identifier I; last chain value"
+lms,lms-fd0b23,comparison,content,True,False,"HSS, last signature broken; first path node; last path node; leaf number changed, in range; message, first byte; message, last byte of a long one; randomizer C; root, first byte; root, last byte"
+lms,lms-3603d1,constant,structure,True,False,tree type 4 laid out with height 0
+lms,lms-145885,constant,structure,True,False,tree type 15 laid out with height 30
+lms,lms-a521f9,constant,structure,True,False,leaf number 2^h
+lms,lms-6838e0,logic,structure,True,False,tree type 15 laid out with height 30
+lms,lms-0c47d3,logic,structure,True,False,"HSS, nine levels"
+lms,lms-5ccdd5,logic,structure,True,False,"HSS, signature one byte longer; leaf number 2^h; signature one byte longer; signature one byte shorter, the byte was zero"
+fndsa,fndsa-fdbf7c,guard deleted,encoding,True,False,"key one byte longer; key one byte shorter, the byte was zero"
+fndsa,fndsa-98c0b8,guard deleted,encoding,True,False,signature header for degree 1024; signature header without the format bits
+fndsa,fndsa-7d4a1e,guard deleted,encoding,True,False,key coefficient of h + q; key coefficient of q
+fndsa,fndsa-0e3beb,guard deleted,encoding,True,False,"first padding byte not zero; last padding byte not zero; padded one byte too long; padded one byte too short; second padding byte not zero; signature ends before the last coefficients, which are zero; unused bit of the last byte set"
+fndsa,fndsa-810399,guard deleted,encoding,True,False,key coefficient of h + q; key coefficient of q
+fndsa,fndsa-fe4961,guard deleted,encoding,True,False,"signature ends before the last coefficients, which are zero"
+fndsa,fndsa-2e36dc,guard deleted,encoding,True,False,coefficient written as minus zero
+fndsa,fndsa-5083f6,guard deleted,encoding,True,False,unused bit of the last byte set
+fndsa,fndsa-c959e4,guard deleted,encoding,True,False,padded one byte too long; padded one byte too short
+fndsa,fndsa-8e7943,guard deleted,encoding,True,False,first padding byte not zero; last padding byte not zero; second padding byte not zero
+fndsa,fndsa-a0c30a,guard deleted,encoding,True,False,signature cut before the closing bit of the last coefficient
+fndsa,fndsa-45ae09,guard deleted,encoding,True,False,coefficient of 2048 without its closing bit
+fndsa,fndsa-602b03,comparison,encoding,True,False,key header 8
+fndsa,fndsa-99f3fd,comparison,encoding,True,False,key one byte longer
+fndsa,fndsa-a7d3b3,comparison,encoding,True,False,"key one byte shorter, the byte was zero"
+fndsa,fndsa-4c1b92,comparison,encoding,True,False,signature header for degree 1024
+fndsa,fndsa-ba3324,comparison,encoding,True,False,signature header without the format bits
+fndsa,fndsa-1b9e24,comparison,encoding,True,False,padded one byte too short
+fndsa,fndsa-16fcaf,comparison,encoding,True,False,padded one byte too long
+fndsa,fndsa-0030cc,comparison,valid rejected,False,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800"
+fndsa,fndsa-fc6af2,comparison,encoding,True,False,key coefficient of q
+fndsa,fndsa-132d2c,comparison,valid rejected,False,True,"accept: largest coefficient, 2047"
+fndsa,fndsa-0123a8,constant,valid rejected,False,True,accept: a sample of 5q - 1
+fndsa,fndsa-3a5b50,constant,norm or hash,True,False,"norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800"
+fndsa,fndsa-66731a,constant,valid rejected,False,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800"
+fndsa,fndsa-d715e2,constant,encoding,True,False,key coefficient of h + q; key coefficient of q
+fndsa,fndsa-16aa54,constant,encoding,True,False,"signature ends before the last coefficients, which are zero"
+fndsa,fndsa-983124,constant,encoding,True,False,signature cut before the closing bit of the last coefficient
+fndsa,fndsa-53a4d8,constant,encoding,True,False,coefficient of 2048
+fndsa,fndsa-21437a,constant,valid rejected,False,True,"accept: largest coefficient, 2047"
+fndsa,fndsa-c5bd81,constant,encoding,True,False,coefficient of 2048 without its closing bit
+fndsa,fndsa-47610e,constant,encoding,True,False,coefficient written as minus zero
+fndsa,fndsa-2a4058,constant,encoding,True,True,accept: one coefficient of s1 is 5800; unused bit of the last byte set
+fndsa,fndsa-260f9c,constant,encoding,True,False,unused bit of the last byte set
+fndsa,fndsa-ac07bb,constant,encoding,True,False,padded one byte too long; padded one byte too short
+fndsa,fndsa-6ebd5b,constant,encoding,True,False,second padding byte not zero
+fndsa,fndsa-00dd6f,constant,encoding,True,False,first padding byte not zero
+fndsa,fndsa-21ba51,constant,encoding,True,False,first padding byte not zero; last padding byte not zero; second padding byte not zero
+fndsa,fndsa-310b89,constant,content,True,False,"a sample of 5q kept; message, first byte; message, last byte of a long one; norm just above 2^32; norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800; norm twice the bound; only the s1 half is too long; public key, one coefficient; s2, one coefficient; salt, first byte; salt, last byte"
+fndsa,fndsa-c52098,constant,norm or hash,True,False,"norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800"
+fndsa,fndsa-1c49d8,constant,content,True,False,"norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800; public key, one coefficient"
+fndsa,fndsa-203ee0,logic,encoding,True,False,"key one byte longer; key one byte shorter, the byte was zero"
+fndsa,fndsa-e2952c,logic,encoding,True,False,signature header for degree 1024; signature header without the format bits
+fndsa,fndsa-045820,arithmetic,content,True,False,"a sample of 5q kept; message, last byte of a long one; norm just above 2^32; norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800; norm twice the bound; only the s1 half is too long; public key, one coefficient; s2, one coefficient; salt, first byte; salt, last byte"
+falcon8,falcon8-3ff0bf,guard deleted,encoding,True,False,s2 field written as x + q
+falcon8,falcon8-cb6471,guard deleted,encoding,True,False,key field written as x + q
+falcon8,falcon8-b1771b,comparison,encoding,True,False,s2 field written as x + q
+falcon8,falcon8-c08304,comparison,encoding,True,False,key field written as x + q
+falcon8,falcon8-e33317,comparison,valid rejected,False,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-15acbe,constant,valid rejected,False,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-a0a984,constant,valid rejected,False,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-498ddd,constant,norm or hash,True,False,"norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-47ca28,constant,norm or hash,True,True,"accept: norm on the bound, one coefficient of s1 is -5800; norm one above the bound; norm one above the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-be2738,constant,norm or hash,True,True,"accept: norm on the bound; norm one above the bound; norm one above the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-bc11ba,constant,norm or hash,True,False,"norm one above the bound; norm one above the bound, one coefficient of s1 is -5800"
+falcon8,falcon8-3bb196,constant,valid rejected,False,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-5fef22,constant,valid rejected,False,True,accept: one coefficient of s1 is 5800
+falcon8,falcon8-896f57,constant,norm or hash,True,True,"accept: norm on the bound, one coefficient of s1 is -5800; norm one above the bound; norm one above the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-9ac437,constant,norm or hash,True,True,"accept: norm on the bound; accept: norm on the bound, one coefficient of s1 is 5800; norm one above the bound, one coefficient of s1 is -5800"
+falcon8,falcon8-0c2bfd,constant,valid rejected,False,True,accept: one coefficient of s1 is -5800
+falcon8,falcon8-a398a8,constant,valid rejected,False,True,"accept: norm on the bound, one coefficient of s1 is -5800"
+falcon8,falcon8-074ba7,constant,norm or hash,True,False,"norm one above the bound, one coefficient of s1 is -5800"
+falcon8,falcon8-1a071f,constant,norm or hash,True,False,"norm one above the bound; norm one above the bound, one coefficient of s1 is -5800; norm one above the bound, one coefficient of s1 is 5800"
+falcon8,falcon8-bb3535,constant,norm or hash,True,True,"accept: norm on the bound, one coefficient of s1 is 5800; norm one above the bound"
+falcon8,falcon8-2e2d09,arithmetic,valid rejected,False,True,accept: one coefficient of s1 is -5800
+falcon8,falcon8-041941,guard deleted,content,True,False,message byte moved to the salt; salt byte moved to the message
+falcon8,falcon8-2456c0,guard deleted,encoding,True,False,"31 words of s2, the next calldata word completes it; 33 words of s2"
+falcon8,falcon8-8ae541,guard deleted,encoding,True,False,33 words of key
+falcon8,falcon8-70f1c7,comparison,content,True,False,message byte moved to the salt
+falcon8,falcon8-88f322,comparison,content,True,False,salt byte moved to the message
+falcon8,falcon8-ee3525,comparison,encoding,True,False,33 words of s2
+falcon8,falcon8-067bde,comparison,encoding,True,False,"31 words of s2, the next calldata word completes it"
+falcon8,falcon8-564b65,comparison,encoding,True,False,33 words of key

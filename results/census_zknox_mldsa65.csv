@@ -1,0 +1,10 @@
+target,vector,outcome
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,control_valid,accepts
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,control_wrong_msg,rejects
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,sig_len,reverts
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,ctx_dropped,rejects
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,ctx_len,reverts
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,hint_order,rejects
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,hint_dup,rejects
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,hint_tail,rejects
+ZKNOX ETHDILITHIUM 742604e ZKNOX_dilithium65,probe_zero_sig,rejects

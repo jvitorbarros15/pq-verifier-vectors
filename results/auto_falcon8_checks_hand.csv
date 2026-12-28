@@ -1,0 +1,11 @@
+target,id,file,line,operator,old,new,status,failed_valid,accepted
+falcon8,falcon8-norm_wrap32,src/ZKNOX_falcon_core8.sol,247,norm_wrap32,"return falcon_norm8(salt, msgHash, helper, s2, ntth) <= sigBound;","return uint32(falcon_norm8(salt, msgHash, helper, s2, ntth)) <= sigBound;",ran,,
+falcon8,falcon8-s2_norm_dropped,src/ZKNOX_falcon_core8.sol,232,s2_norm_dropped,norm = n2 + hashToPointNormS1c(,norm = hashToPointNormS1c(,ran,,"checks:public_key,_one_coefficient checks:norm_one_above_the_bound checks:only_the_s2_half_is_too_long"
+falcon8,falcon8-s2_range,src/ZKNOX_falcon_core8.sol,229,s2_range, if (outOfRange != 0) return type(uint256).max; ,,ran,,checks:s2_field_written_as_x_+_q
+falcon8,falcon8-key_range,src/ZKNOX_falcon_core8.sol,231,key_range, if (badKey != 0) return type(uint256).max; ,,ran,,checks:key_field_written_as_x_+_q
+falcon8,falcon8-bound_1024,src/ZKNOX_falcon_core8.sol,247,bound_1024,"return falcon_norm8(salt, msgHash, helper, s2, ntth) <= sigBound;","return falcon_norm8(salt, msgHash, helper, s2, ntth) <= 70265242;",ran,,"checks:public_key,_one_coefficient checks:norm_one_above_the_bound checks:norm_twice_the_bound checks:only_the_s2_half_is_too_long"
+falcon8,falcon8-bound_strict,src/ZKNOX_falcon_core8.sol,247,bound_strict,"return falcon_norm8(salt, msgHash, helper, s2, ntth) <= sigBound;","return falcon_norm8(salt, msgHash, helper, s2, ntth) < sigBound;",ran,checks:accept:_norm_on_the_bound,
+falcon8,falcon8-pad_overwrite,src/ZKNOX_falcon_core8.sol,112,pad_overwrite,"mstore8(last, or(byte(0, mload(last)), 0x80))","mstore8(last, 0x80)",ran,,
+falcon8,falcon8-reject_5q,src/ZKNOX_falcon_core8.sol,38,reject_5q,uint256 constant _S_0FFB = 0x0ffb0ffb0ffb0ffb0ffb0ffb0ffb0ffb0ffb0ffb0ffb0ffb0ff,uint256 constant _S_0FFB = 0x0ffa0ffa0ffa0ffa0ffa0ffa0ffa0ffa0ffa0ffa0ffa0ffa0ff,ran,,
+falcon8,falcon8-k3q_equiv,src/ZKNOX_falcon_core8.sol,41,k3q_equiv,uint256 constant _S_K3Q = 0x6ffd6ffd6ffd6ffd6ffd6ffd6ffd6ffd6ffd6ffd6ffd6ffd6ffd,uint256 constant _S_K3Q = 0x6ffc6ffc6ffc6ffc6ffc6ffc6ffc6ffc6ffc6ffc6ffc6ffc6ffc,ran,,
+falcon8,falcon8-salt_shift,src/ZKNOX_falcon8.sol,47,salt_shift," if (salt.length != 40) revert(""invalid salt length""); ",,ran,,checks:salt_byte_moved_to_the_message

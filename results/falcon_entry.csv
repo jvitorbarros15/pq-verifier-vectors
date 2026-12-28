@@ -1,0 +1,3 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,salt_shift:rejected 
+salt_shift,the entry point does not check the salt length,True,False,True,test_verify_length_checks_8,"accepted (one honest signature on another message, no key)"

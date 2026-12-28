@@ -1,0 +1,6 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,ctx_dropped:rejected ctx_len:rejected sig_len:rejected hint_order:rejected hint_tail:rejected 
+ctx_len,"a context over 255 bytes is not refused (both paths, natspec adjusted)",True,False,False,,accepted
+hint_order,hint indices need not increase (dead `first` and doc bullet removed),True,False,True,test_reject_malformedHints_44 test_reject_malformedHints_65 test_reject_malformedHints_87,accepted
+hint_tail,unused hint bytes need not be zero (doc bullet removed),True,False,True,testFuzz_reject_corruptedHints_44 testFuzz_reject_corruptedHints_65 testFuzz_reject_corruptedHints_87 test_reject_malformedHints_44 test_reject_malformedHints_65 test_reject_malformedHints_87,accepted
+sig_len,a signature longer than the set's size is accepted,True,False,True,test_reject_wrongLengths_44 test_reject_wrongLengths_65 test_reject_wrongLengths_87,accepted

@@ -1,0 +1,5 @@
+id,change,compiles,vectors_kill,suite_kill,suite_failing,witness
+none,"control, no change",True,False,False,,ctx_dropped:rejected ctx_len:rejected ctx_256:rejected sig_len:rejected hint_order:rejected hint_tail:rejected hint_dup:rejected 
+ctx_256,"a 256-byte context is accepted (> 255 became > 256, both paths)",True,False,False,,accepted
+hint_dup,a hint index may repeat (strictly increasing became non-decreasing),True,False,True,test_reject_malformedHints_44 test_reject_malformedHints_65 test_reject_malformedHints_87,accepted
+z_edge,ML-DSA-44: one z lane in four accepts r = 2*gamma1 - beta (262066 became 262067),True,False,True,test_zNormBoundary_44,
