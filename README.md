@@ -41,6 +41,7 @@ Passing does not show that a verifier is correct: the vectors cover the checks w
 | caught by the repository's own tests | – | – | 0 | 2 | 2 |
 | caught by a blind fuzzer, mean of 10 runs | 9.2 | 4.0 | 1.0 | 2.0 | 16.2 |
 | caught by a fuzzer that knows the fields, mean of 10 runs | 15.5 | 9.4 | 0.1 | 0.2 | 25.2 |
+| caught by Medusa, one hour (run after the results were known) | 16 | 10 | 1 | 3 | 30 |
 | caught by round 1 | 15 | 9 | 3 | 7 | 34 |
 | caught by rounds 1 and 2 | 15 | 10 | 6 | 7 | 38 |
 | **caught by rounds 1, 2 and 3** | **15** | **13** | **6** | **7** | **41 (75%)** |
@@ -48,6 +49,8 @@ Passing does not show that a verifier is correct: the vectors cover the checks w
 Three of the 41 catches (two on Tetration, one on QuantumAccount) are edits that repair the original: it refuses a valid signature whose norm is exactly on the bound, the edited code accepts it. The registered rule counts any changed answer. Without them the vectors catch 38 of 55 (69%), or 38 of 52 if these edits leave both counts (73%).
 
 Three language models (Claude Fable, GPT Astra, Gemini) judged which survivors can change an answer; all answers are in `results/holdout_judge.csv`. Of the 55, 46 are shown by an input that some detector found. For the other nine, `results/holdout_witness.csv` names an input written after reading the edit. `results/holdout_excluded.csv` gives an argument for each of the 60 survivors left out; no person has checked them yet. On Atlas the vectors do no better than the fuzzer that knows the fields.
+
+Medusa is a coverage-guided fuzzer. It ran on these 55 mutants only, once, for one hour per verifier. It catches 25 of the 41 that the vectors catch and five edits to Atlas's verifier that they miss; the other fuzzers find those five too. Vectors and fuzzers together catch 46. On the two Falcon verifiers it made few calls (12,410 and 1,985), because each call runs the original and nine mutants.
 
 The vectors were also run on old versions of public verifiers: they show seven of the eight published faults we found in the histories (`results/real_faults.csv`). They miss a sign fault in Tetration's Falcon. Three of the eight were known before the vectors were written.
 
@@ -93,6 +96,7 @@ Needs Python 3.10 or later with numpy, [Foundry](https://github.com/foundry-rs/f
     python scripts/holdout_witness.py          # inputs for the nine mutants no detector shows
     python scripts/holdout_excluded.py         # arguments for the 60 left out
     python scripts/holdout_medusa.py atlas 3600 5    # needs Medusa 1.5.1 and solc 0.8.30 (as solc-real.exe) in tools/medusa
+    python scripts/holdout_medusa_summary.py   # what Medusa finds, against the others
     python scripts/holdout_summary.py          # the first table above
     python scripts/cref_check.py                           # reference code in C; needs `ziglang` from PyPI in tools/zig-env
 
