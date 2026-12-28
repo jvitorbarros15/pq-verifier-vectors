@@ -7,8 +7,8 @@ Our vectors were fixed before this script existed.
 --checks uses only vectors/check_vectors.json, on the mutants of a finished run that no valid vector rejects; --hand uses it on our
 hand-written mutants.
 --checks --rejects leaves out the vectors that must be accepted. --random uses failing vectors made without looking at any check: a valid
-official vector with one bit flipped, cut, or extended, ten times as many as our own failing vectors for that target. --acvp (lms only) uses NIST's ACVP cases.
-Usage: python auto_mutants.py lms|fndsa|falcon8|kbryan [--n 60] [--list] [--checks [--round2] [--rejects] | --random | --acvp] [--hand]
+official vector with one bit flipped, cut, or extended, ten times as many as our own failing vectors for that target. --acvp (lms only) uses NIST's ACVP cases, --atlas (lms, kbryan) those of atlas-omni-wallet.
+Usage: python auto_mutants.py lms|fndsa|falcon8|kbryan [--n 60] [--list] [--checks [--round2 | --round3] [--rejects] | --random | --acvp | --atlas] [--hand]
 """
 from config import ROOT, TOOLS
 import os
@@ -28,6 +28,7 @@ import falcon_mutants as F
 import lms_mutants as L
 
 HERE = ROOT
+ROUND = "_2" if "--round2" in sys.argv else "_3" if "--round3" in sys.argv else ""
 WORK = Path(os.environ.get("MUTANT_BUILD", TOOLS / "build/auto_mutants"))
 WORKERS = int(os.environ.get("MUTANT_WORKERS", "2"))
 SRC = TOOLS / "src"
@@ -156,7 +157,7 @@ def kbryan_target():
 def checks(name):
     """The per-check vectors in the input form of a target."""
     out = []
-    for v in json.loads((HERE / f"vectors/check_vectors{'_2' * ('--round2' in sys.argv)}.json").read_text()):
+    for v in json.loads((HERE / f"vectors/check_vectors{ROUND}.json").read_text()):
         s, hss = v["scheme"], v["scheme"] == "HSS"
         if name in ("lms", "kbryan") and s in ("LMS", "HSS"):
             c = dict(hss=hss, p=v["publicKey"], m=v["message"], s=v["signature"])
@@ -201,6 +202,13 @@ def acvp():
                 out.append(("acvp", f"{f}:{c['tcId']}:{c['reason']}".replace(" ", "_").replace(":", "/"), c["testPassed"],
                             dict(hss=False, p="0x" + g["publicKey"].lower(), m="0x" + c["message"].lower(), s="0x" + c["signature"].lower())))
     return out
+
+
+def atlas():
+    """The LMS cases of Atlas3DSS/atlas-omni-wallet bf6cdfb, as sent on chain: 33 failing and 6 valid, 32-byte sets, W8, heights 10 and 15."""
+    f = SRC / "census-ext/atlas-omni-wallet/torture/onchain_verify/results/onchain_verify.json"
+    return [("atlas", c["name"], c["expected_accept"], dict(hss=False, p="0x" + c["public_key_hex"], m="0x" + c["message_hex"], s="0x" + c["signature_hex"]))
+            for c in json.loads(f.read_text(encoding="utf-8"))["cases"] if c["scheme"] == "LMS"]
 
 
 def by_hand(name, t):
@@ -298,14 +306,16 @@ def main():
     picked = guards + rest[:max(0, n - len(guards))]
     tag = ""
     if "--checks" in sys.argv:
-        t["cases"], tag = checks(name), "_checks" + "_2" * ("--round2" in sys.argv)
+        t["cases"], tag = checks(name), "_checks" + ROUND
         if "--rejects" in sys.argv:
             t["cases"], tag = [c for c in t["cases"] if not c[2]], tag + "_rejects"
     if "--random" in sys.argv:
         t["cases"], tag = randoms(name, [c for c in t["cases"] if c[2]]), "_random"
     if "--acvp" in sys.argv:
         t["cases"], tag = acvp(), "_acvp"
-    if {"--checks", "--random", "--acvp"} & set(sys.argv) and "--hand" not in sys.argv:
+    if "--atlas" in sys.argv:
+        t["cases"], tag = atlas(), "_atlas"
+    if {"--checks", "--random", "--acvp", "--atlas"} & set(sys.argv) and "--hand" not in sys.argv:
         keep = {r["id"] for r in csv.DictReader(open(HERE / f"results/auto_{name}.csv", encoding="utf-8")) if r["status"] == "ran" and not r["failed_valid"]}
         if "--rejects" in sys.argv:
             keep &= {r["id"] for r in csv.DictReader(open(HERE / f"results/auto_{name}{tag[:-8]}.csv", encoding="utf-8")) if r["failed_valid"]}

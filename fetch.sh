@@ -23,6 +23,7 @@ for f in 44:f70759c95146ff3057ae9708438f6e8d25ba822e3af11d2e87bb20d9a9c39d0e 65:
   raw "wycheproof/mldsa_${f%%:*}_verify_test.json" "C2SP/wycheproof/cb2308f/testvectors_v1/mldsa_${f%%:*}_verify_test.json" "${f##*:}"
 done
 raw botan/hss_lms_invalid.vec randombit/botan/eef647f/src/tests/data/pubkey/hss_lms_invalid.vec 2e27060a58900e337183190cea32bdd8fc8050ff96816f0da6169c449af3e42f
+raw census-ext/atlas-omni-wallet/torture/onchain_verify/results/onchain_verify.json Atlas3DSS/atlas-omni-wallet/bf6cdfb/torture/onchain_verify/results/onchain_verify.json bede42cc94812088caa8767bb0ae7c3a86279f2a651d34a340f9bef75bc51f91
 
 mkdir -p lms_base falcon_base/test mldsa_base/test
 cp -r "$src"/lms/{LICENSE,foundry.toml,remappings.txt,lib,py,src,test} lms_base/

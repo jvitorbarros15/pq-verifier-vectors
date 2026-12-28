@@ -1,0 +1,78 @@
+target,id,file,line,old,new,cls,why
+kbryan,kbryan-79df4e,src/LmsVerifier.sol,50,"if (lmsPub.length != LMS_PUBLIC_KEY_LENGTH) return (false, 0);",,equivalent,the caller always passes 56 bytes
+kbryan,kbryan-8f52a3,src/LmsVerifier.sol,104,"if (!okLen) return (false, 0, 0, 0);",,redundant,"an unknown type gives length 0, and the empty slice reverts later"
+kbryan,kbryan-99a937,src/LmsVerifier.sol,111,"if (sig.length < end + LMS_PUBLIC_KEY_LENGTH) return (false, 0, 0, 0);",,redundant,"the slices that follow revert on the same inputs, or the next level rejects them"
+kbryan,kbryan-a1f8a9,src/LmsVerifier.sol,50,!=,<,equivalent,the caller always passes 56 bytes
+kbryan,kbryan-2dc684,src/LmsVerifier.sol,50,!=,>,equivalent,the caller always passes 56 bytes
+kbryan,kbryan-d36548,src/LmsVerifier.sol,65,!=,>,redundant,a short key makes the slice pub[4:60] revert
+kbryan,kbryan-a3dbb0,src/LmsVerifier.sol,65,<,<=,redundant,a signature this short is rejected by the length check of the level
+kbryan,kbryan-10f2fa,src/LmsVerifier.sol,67,==,<=,equivalent,same on an unsigned value
+kbryan,kbryan-be243d,src/LmsVerifier.sol,73,==,>=,equivalent,the counter never passes levels - 1
+kbryan,kbryan-00f65b,src/LmsVerifier.sol,107,!=,>,redundant,a short signature makes the slice sig[off:end] revert
+kbryan,kbryan-5ea35c,src/LmsVerifier.sol,111,<,<=,redundant,"the slices that follow revert on the same inputs, or the next level rejects them"
+kbryan,kbryan-f4ac64,src/LmsVerifier.sol,214,"lt(k, 256)","iszero(gt(k, 256))",equivalent,"the extra round leaves x unchanged, and k is a power of two"
+kbryan,kbryan-0d8c5b,src/LmsVerifier.sol,240,"lt(seg, 2)","iszero(gt(seg, 2))",equivalent,a third segment writes past the p values that are hashed
+kbryan,kbryan-5ccb6e,src/LmsVerifier.sol,12,1,2,equivalent,constant not used in this file
+kbryan,kbryan-3af3c3,src/LmsVerifier.sol,12,1,0,equivalent,constant not used in this file
+kbryan,kbryan-ece885,src/LmsVerifier.sol,13,4,5,equivalent,constant not used in this file
+kbryan,kbryan-e6f157,src/LmsVerifier.sol,13,4,3,equivalent,constant not used in this file
+kbryan,kbryan-6e4e4e,src/LmsVerifier.sol,44,0,1,equivalent,value returned together with false
+kbryan,kbryan-f472ee,src/LmsVerifier.sol,50,0,1,equivalent,value returned together with false
+kbryan,kbryan-f4a997,src/LmsVerifier.sol,51,4,5,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-22ed7d,src/LmsVerifier.sol,52,8,9,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-d9624a,src/LmsVerifier.sol,53,0,1,equivalent,value returned together with false
+kbryan,kbryan-b70812,src/LmsVerifier.sol,65,4,5,redundant,a signature this short is rejected by the length check of the level
+kbryan,kbryan-4c5a1a,src/LmsVerifier.sol,65,4,3,redundant,a signature this short is rejected by the length check of the level
+kbryan,kbryan-19134a,src/LmsVerifier.sol,65,0,1,equivalent,value returned together with false
+kbryan,kbryan-3cb87e,src/LmsVerifier.sol,66,4,5,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-263909,src/LmsVerifier.sol,67,0,1,equivalent,value returned together with false
+kbryan,kbryan-38e796,src/LmsVerifier.sol,68,4,5,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-c69087,src/LmsVerifier.sol,68,0,1,equivalent,value returned together with false
+kbryan,kbryan-c1c7c8,src/LmsVerifier.sol,75,0,1,equivalent,value returned together with false
+kbryan,kbryan-faa954,src/LmsVerifier.sol,104,0,1,equivalent,value returned together with false
+kbryan,kbryan-1efec1,src/LmsVerifier.sol,104,0,1,equivalent,value returned together with false
+kbryan,kbryan-e6a9f9,src/LmsVerifier.sol,104,0,1,equivalent,value returned together with false
+kbryan,kbryan-fcc107,src/LmsVerifier.sol,107,0,1,equivalent,value returned together with false
+kbryan,kbryan-0a3879,src/LmsVerifier.sol,107,0,1,equivalent,value returned together with false
+kbryan,kbryan-c0089f,src/LmsVerifier.sol,107,0,1,equivalent,value returned together with false
+kbryan,kbryan-75da42,src/LmsVerifier.sol,111,0,1,equivalent,value returned together with false
+kbryan,kbryan-62469e,src/LmsVerifier.sol,111,0,1,equivalent,value returned together with false
+kbryan,kbryan-f5f5d7,src/LmsVerifier.sol,111,0,1,equivalent,value returned together with false
+kbryan,kbryan-a8c154,src/LmsVerifier.sol,122,4,5,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-dd1cd2,src/LmsVerifier.sol,123,8,9,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-b65f63,src/LmsVerifier.sol,127,4,5,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-66db3c,src/LmsVerifier.sol,128,8,9,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-7b8fd2,src/LmsVerifier.sol,128,0,1,equivalent,value returned together with false
+kbryan,kbryan-e2bfa6,src/LmsVerifier.sol,131,4,5,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-ad98b7,src/LmsVerifier.sol,131,0,1,equivalent,value returned together with false
+kbryan,kbryan-94ac4f,src/LmsVerifier.sol,132,0,1,equivalent,value returned together with false
+kbryan,kbryan-38ec2d,src/LmsVerifier.sol,134,24,25,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-59aa37,src/LmsVerifier.sol,135,40,41,equivalent,bytes4 or bytes16 of a longer slice is the same
+kbryan,kbryan-322106,src/LmsVerifier.sol,146,0x40,0x41,equivalent,scratch memory starts elsewhere
+kbryan,kbryan-47dc7d,src/LmsVerifier.sol,152,32,33,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-677e54,src/LmsVerifier.sol,152,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-d8bc64,src/LmsVerifier.sol,152,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-fb4649,src/LmsVerifier.sol,168,32,33,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-185d1f,src/LmsVerifier.sol,168,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-b61c4a,src/LmsVerifier.sol,168,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-551b9a,src/LmsVerifier.sol,198,32,33,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-cf02d0,src/LmsVerifier.sol,198,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-597410,src/LmsVerifier.sol,198,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-7c2b3c,src/LmsVerifier.sol,214,256,257,equivalent,"the extra round leaves x unchanged, and k is a power of two"
+kbryan,kbryan-a66b43,src/LmsVerifier.sol,214,256,255,equivalent,"the extra round leaves x unchanged, and k is a power of two"
+kbryan,kbryan-356e39,src/LmsVerifier.sol,223,64,65,equivalent,buffers still do not overlap
+kbryan,kbryan-370224,src/LmsVerifier.sol,223,64,63,equivalent,buffers still do not overlap
+kbryan,kbryan-b2bb51,src/LmsVerifier.sol,224,64,65,equivalent,the memory is not used again
+kbryan,kbryan-ee5720,src/LmsVerifier.sol,224,64,63,equivalent,the memory is not used again
+kbryan,kbryan-3c9e23,src/LmsVerifier.sol,224,32,33,equivalent,the memory is not used again
+kbryan,kbryan-971423,src/LmsVerifier.sol,224,32,31,equivalent,the memory is not used again
+kbryan,kbryan-2943d8,src/LmsVerifier.sol,240,2,3,equivalent,a third segment writes past the p values that are hashed
+kbryan,kbryan-307f17,src/LmsVerifier.sol,245,32,33,equivalent,the extra byte falls between the two buffers
+kbryan,kbryan-08aa63,src/LmsVerifier.sol,249,32,33,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-9e381e,src/LmsVerifier.sol,249,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-10ca28,src/LmsVerifier.sol,249,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-36ead6,src/LmsVerifier.sol,260,32,33,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-02574e,src/LmsVerifier.sol,260,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-20c9cf,src/LmsVerifier.sol,260,0,1,equivalent,output size or revert data of a SHA-256 call that cannot fail
+kbryan,kbryan-e28f28,src/LmsVerifier.sol,111,+,-,redundant,"the slices that follow revert on the same inputs, or the next level rejects them"
+kbryan,kbryan-7a7821,src/LmsVerifier.sol,257,sub,add,equivalent,extra digits write past the p values that are hashed

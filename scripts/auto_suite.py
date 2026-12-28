@@ -1,6 +1,6 @@
 """Run a repository's own forge tests on the mechanical mutants that no valid vector rejects (after auto_mutants.py).
 
-Usage: python auto_suite.py lms|fndsa|falcon8 [--none]     (--none: only the unmutated copy, with its running time)
+Usage: python auto_suite.py lms|fndsa|falcon8|kbryan [--none]     (--none: only the unmutated copy, with its running time)
 Writes results/auto_<target>_suite.csv. The fuzz seed is fixed. MUTANT_WORKERS sets the number of forge processes (default 2)."""
 from config import TOOLS
 import csv
@@ -16,7 +16,8 @@ from queue import Queue
 
 import auto_mutants as A
 
-SUITE = dict(lms="test/LMS.t.sol", fndsa="test/FNDSA.t.sol", falcon8="test/falcon8.t.sol")
+SUITE = dict(lms="test/LMS.t.sol", fndsa="test/FNDSA.t.sol", falcon8="test/falcon8.t.sol",
+             kbryan="test/Lms{Differential,MemDifferential,RfcVectors,SignerKat}.t.sol")     # the four files that call src/LmsVerifier.sol
 WORK = TOOLS / "build/auto_suite"
 WORKERS = int(os.environ.get("MUTANT_WORKERS", "2"))
 
@@ -28,7 +29,10 @@ def main():
     muts = {}
     for f in files:
         text = (t["base"] / f).read_text(encoding="utf-8")
+        skip = range(text.index(t["skip"][0]), text.index(t["skip"][1])) if "skip" in t else ()
         for op, i, j, new in A.sites(text, t["lo"] if f == t["file"] else None, t["hi"] if f == t["file"] else None):
+            if i in skip:
+                continue
             muts[f"{name}-{hashlib.sha256(f'{f}{i}{new}'.encode()).hexdigest()[:6]}"] = (f, text[:i] + new + text[j:])
     free = Queue()
     for w in range(1 if "--none" in sys.argv else WORKERS):
@@ -37,6 +41,12 @@ def main():
         for x in (d / "test").glob("*.t.sol"):
             if x.name != Path(SUITE[name]).name:
                 x.unlink()
+        if name == "kbryan":
+            src = A.SRC / "census-ext/post-quantum-agent-authority/contracts/test"
+            for f in [*src.glob("Lms*.t.sol"), *src.glob("utils/Lms*.sol"), *src.glob("vectors/*")]:
+                if "N24" not in f.name:
+                    (d / f.relative_to(src.parent)).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(f, d / f.relative_to(src.parent))
         if t.get("forge_std"):
             shutil.copytree(A.K.FORGE_STD, d / "lib/forge-std", dirs_exist_ok=True)
         free.put(d)

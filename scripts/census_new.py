@@ -21,13 +21,14 @@ import numpy as np
 import census_falcon_others as K
 import census_lms_others as O
 import check_vectors as C
+from check_vectors_3 import h_steps
 import check_vectors_2 as D
 import falcon_mutants as F
 from falcon_signer import PARAMS, onchain_key
 
 HERE, Q, L, hx, u32 = C.HERE, C.Q, C.L, C.hx, C.u32
 BUILD = TOOLS / "build/census"
-SUITE = [dict(v, round=k + 1) for k, f in enumerate(("check_vectors.json", "check_vectors_2.json")) for v in json.loads((HERE / "vectors" / f).read_text())]
+SUITE = [dict(v, round=k + 1) for k, f in enumerate(("check_vectors.json", "check_vectors_2.json", "check_vectors_3.json")) for v in json.loads((HERE / "vectors" / f).read_text())]
 unhex = lambda s: bytes.fromhex(s[2:])
 MSG = b"pay the owner".ljust(200, b".")
 
@@ -43,12 +44,15 @@ def single(t, o):
     h = L.LMS[t][1]
     over_pub, over_sig = C.key(t, o, 2 ** h, MSG, rng, extra=1)
     edge_pub, edge_sig = C.key(t, o, 2 ** h - 1, MSG, rng)
+    climb, L.lms_root_from = L.lms_root_from, h_steps
+    over_h = C.key(t, o, 2 ** h, MSG, rng)
+    L.lms_root_from = climb
     at, k = 8 + 32 * (p + 1), 32 * (p + 1)
     v = [("message, first byte", pub, flip(MSG, 0), sig), ("message, last byte of a long one", pub, flip(MSG, -1), sig),
          ("root, first byte", flip(pub, 24), MSG, sig), ("root, last byte", flip(pub, -1), MSG, sig), ("key identifier I", flip(pub, 8), MSG, sig),
          ("randomizer C", pub, MSG, flip(sig, 8)), ("first chain value", pub, MSG, flip(sig, 40)), ("last chain value", pub, MSG, flip(sig, at - 1)),
          ("first path node", pub, MSG, flip(sig, at + 4)), ("last path node", pub, MSG, flip(sig, -1)), ("leaf number changed, in range", pub, MSG, flip(sig, 3)),
-         ("leaf number 2^h", over_pub, MSG, over_sig), ("one-time type differs from the key's", pub, MSG, sig[:4] + u32(o % 4 + 1) + sig[8:]),
+         ("leaf number 2^h", over_pub, MSG, over_sig), ("leaf number 2^h, path of h nodes", over_h[0], MSG, over_h[1]), ("one-time type differs from the key's", pub, MSG, sig[:4] + u32(o % 4 + 1) + sig[8:]),
          ("tree type differs from the key's", pub, MSG, sig[:at] + u32(t + 1) + sig[at + 4:]),
          ("unknown one-time type", pub[:4] + u32(9) + pub[8:], MSG, sig[:4] + u32(9) + sig[8:]),
          ("unknown tree type", u32(4) + pub[4:], MSG, sig[:at] + u32(4) + sig[at + 4:]),
@@ -269,7 +273,7 @@ def party():
     return packed_run(BUILD / "falcon_others/falcon512_sol", ["falcon512-sol"], PACKED % (imp, "Base", setup), suite_packed())
 
 
-def ethfalcon():
+def ethfalcon(d=BUILD / "zknox_falcon", tag=""):
     sm = keccak_list(K.ethfalcon_stream)
     com = remade(512, sm, MSG)
     ok = next(c for c in com if c[0] == "accept: control")[1:]
@@ -277,7 +281,19 @@ def ethfalcon():
     setup = ("uint256 constant V = 1; address[1] a; function setUp() public { a = [address(new ZKNOX_ethfalcon())]; }\n    "
              + NTT % "_ZKNOX_NTT_Compact(_ZKNOX_NTTFW_vectorized(h))" + ASK)
     imp = 'import "../src/ZKNOX_ethfalcon.sol";\nimport "../src/ZKNOX_NTT_falcon.sol";\n' + IV
-    return packed_run(BUILD / "zknox_falcon", ["ZKNOX_ethfalcon"], PACKED % (imp, "Test", setup), cases)
+    return packed_run(d, ["ZKNOX_ethfalcon" + tag], PACKED % (imp, "Test", setup), cases)
+
+
+def zknox_main():
+    """The two verifiers that ETHFALCON keeps on its main branch, at 70ba38a."""
+    src, d = TOOLS / "src/falcon", BUILD / "zknox_falcon_main"
+    shutil.copytree(src, d, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "out", "cache", "*.t.sol", "node_modules", "*.py", "script"))
+    shutil.copytree(BUILD / "zknox_falcon/lib", d / "lib", dirs_exist_ok=True)
+    shutil.copy(BUILD / "zknox_falcon/foundry.toml", d / "foundry.toml")
+    setup = ("uint256 constant V = 1; address[1] a; function setUp() public { a = [address(new ZKNOX_falcon())]; }\n    "
+             + NTT % "_ZKNOX_NTT_Compact(_ZKNOX_NTTFW_vectorized(h))" + ASK)
+    imp = 'import "../src/ZKNOX_falcon.sol";\nimport "../src/ZKNOX_NTT_falcon.sol";\n' + IV
+    return packed_run(d, ["ZKNOX_falcon main"], PACKED % (imp, "Test", setup), suite_packed()) + ethfalcon(d, " main")
 
 
 def falcon1024():
@@ -344,7 +360,7 @@ def tetration():
     return forge(d, "test/New.t.sol", [("Tetration", c[0]) for c in cases])
 
 
-ALL = dict(lms=lms, zknox=zknox, party=party, ethfalcon=ethfalcon, falcon1024=falcon1024, quantumaccount=quantumaccount, tetration=tetration)
+ALL = dict(lms=lms, zknox=zknox, party=party, ethfalcon=ethfalcon, zknox_main=zknox_main, falcon1024=falcon1024, quantumaccount=quantumaccount, tetration=tetration)
 
 if __name__ == "__main__":
     path = HERE / "results/census_new.csv"
