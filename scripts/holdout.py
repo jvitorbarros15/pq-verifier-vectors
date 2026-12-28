@@ -53,6 +53,15 @@ def ours(cases):
     return out
 
 
+def frozen(name, make):
+    """The cases of a target, from vectors/adapted/<name>.json. The file was written once from make()."""
+    f = HERE / f"vectors/adapted/{name}.json"
+    if not f.exists():
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(json.dumps([dict(source=g, check=n, expected="accept" if ok else "reject", input=c) for g, n, ok, c in make()], indent=0), encoding="utf-8", newline="\n")
+    return [(v["source"], v["check"], v["expected"] == "accept", v["input"]) for v in json.loads(f.read_text(encoding="utf-8"))]
+
+
 def project(name, files, toml):
     d = WORK / f"{name}_base"
     for a, b in files:
@@ -80,8 +89,8 @@ IR = "optimizer = true\nvia_ir = true\n"
 
 def atlas():
     h = 'import {LmsVerifier} from "../src/LmsVerifier.sol";\ncontract H { LmsVerifier f = new LmsVerifier(); function run(bytes calldata p, bytes calldata m, bytes calldata s) external view returns (bool) { return f.verify(p, m, s); } }'
-    others = [("others", n, ok, {k: v for k, v in c.items() if k != "hss"}) for _, n, ok, c in A.atlas()]
-    cs = lms_valid([5, 6, 7, 8, 9], 4) + others + ours([(n, c) for w, n, c in captured(N.lms) if w == "Atlas3DSS"])
+    others = lambda: [("others", n, ok, {k: v for k, v in c.items() if k != "hss"}) for _, n, ok, c in A.atlas()]
+    cs = frozen("atlas", lambda: lms_valid([5, 6, 7, 8, 9], 4) + others() + ours([(n, c) for w, n, c in captured(N.lms) if w == "Atlas3DSS"]))
     return dict(base=project("atlas", [("atlas-omni-wallet/torture/onchain_verify/contracts/LmsVerifier.sol", "src/LmsVerifier.sol")], 'solc_version = "0.8.30"\nevm_version = "osaka"\n' + IR),
                 file="src/LmsVerifier.sol", lo="contract LmsVerifier", hi="/// @notice Single-level HSS wrapper", cases=cs, h=h, args=BYTES("p", "m", "s"), slot=True)
 
@@ -89,7 +98,7 @@ def atlas():
 def coldai():
     h = ('import {LMS} from "../src/LMS.sol";\ncontract H { function run(bytes calldata p, bytes calldata m, bytes calldata s) external view returns (bool) '
          "{ return LMS.verify(bytes16(p[8:24]), bytes32(p[24:56]), m, s); } }")
-    cs = lms_valid([6], 3) + ours([(n, c) for w, n, c in captured(N.lms) if w == "ColdAI"])
+    cs = frozen("coldai", lambda: lms_valid([6], 3) + ours([(n, c) for w, n, c in captured(N.lms) if w == "ColdAI"]))
     return dict(base=project("coldai", [("quantum-safe-hbar/contracts/src/LMS.sol", "src/LMS.sol")], 'solc_version = "0.8.30"\nevm_version = "cancun"\noptimizer_runs = 1000000\n' + IR),
                 file="src/LMS.sol", lo="library LMS", hi=None, skip=("/// @notice The one-time key index", "/// @notice Whether `sig`"), cases=cs, h=h, args=BYTES("p", "m", "s"))
 
@@ -133,8 +142,8 @@ def skale_raw():
 def quantum():
     h = ('import {Falcon} from "../src/Falcon512.sol";\ncontract H { Falcon f = new Falcon(); function run(bytes calldata p, bytes calldata m, bytes calldata s) '
          "external view returns (bool) { return f.verifySignature(s, bytes32(m), f.loadPublicKey(p)); } }")
-    cs = [("honest", str(i), True, dict(p=hx(b"\x09\x01" + raw(k)), m=hx(m), s=hx(t + raw(s)))) for i, (m, t, s, k) in enumerate(honest_falcon(None))]
-    cs += skale_raw() + ours([(n, dict(p=c["pk"], m=c["m"], s=c["s"])) for _, n, c in captured(N.quantumaccount)])
+    honest = lambda: [("honest", str(i), True, dict(p=hx(b"\x09\x01" + raw(k)), m=hx(m), s=hx(t + raw(s)))) for i, (m, t, s, k) in enumerate(honest_falcon(None))]
+    cs = frozen("quantum", lambda: honest() + skale_raw() + ours([(n, dict(p=c["pk"], m=c["m"], s=c["s"])) for _, n, c in captured(N.quantumaccount)]))
     files = [(f"QuantumAccount/src/{f}.sol", f"src/{f}.sol") for f in ("Falcon512", "FalconConstants", "FalconHelperFunctions", "ZKNOX_shake")]
     return dict(base=project("quantum", files, ""), file="src/Falcon512.sol", lo="contract Falcon is", hi=None, skip=("// Private NTT helpers", "function verifySignature"),
                 cases=cs, h=h, args=BYTES("p", "m", "s"), slot=True)
@@ -149,8 +158,8 @@ contract H { Falcon f = new Falcon();
     function ask(bytes memory m, bytes memory t, uint256[] memory w, uint256[] memory k) internal view returns (bool) {
         int256[] memory c; assembly { c := w } f.verify(m, Falcon.Signature(t, c), k); return true; } }"""
     pack = lambda m, t, s, k: dict(p=hx(raw(k)), m=m, t=t, s=hx(raw(s)))
-    cs = [("honest", str(i), True, pack(hx(m), hx(t), s, k)) for i, (m, t, s, k) in enumerate(honest_falcon(K.tetration_stream))]
-    cs += ours([(n, pack(c["m"], c["t"], [int(x, 16) for x in c["s"]], [int(x, 16) for x in c["h"]])) for _, n, c in captured(N.tetration)])
+    honest = lambda: [("honest", str(i), True, pack(hx(m), hx(t), s, k)) for i, (m, t, s, k) in enumerate(honest_falcon(K.tetration_stream))]
+    cs = frozen("tetration", lambda: honest() + ours([(n, pack(c["m"], c["t"], [int(x, 16) for x in c["s"]], [int(x, 16) for x in c["h"]])) for _, n, c in captured(N.tetration)]))
     return dict(base=project("tetration", [(f"falcon-solidity/src/{f}.sol", f"src/{f}.sol") for f in ("Falcon", "NTT")], ""), file="src/Falcon.sol", lo="contract Falcon", hi=None,
                 cases=cs, h=h, args=BYTES("p", "m", "t", "s"), slot=True)
 

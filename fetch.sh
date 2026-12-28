@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 src=${PQ_TOOLS:-tools}/src
 get() {
-  [ -d "$src/$1/.git" ] || git clone --quiet "https://github.com/$2" "$src/$1"
+  [ -d "$src/$1/.git" ] || git clone --quiet -c core.autocrlf=false "https://github.com/$2" "$src/$1"
   git -C "$src/$1" checkout --quiet "$3"
   git -C "$src/$1" submodule update --quiet --init
 }

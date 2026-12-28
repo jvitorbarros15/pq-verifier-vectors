@@ -13,6 +13,8 @@ A verifier that accepts every valid signature can still accept an invalid one. T
 | `vectors/check_vectors_3.json` | 10 | round 3, written last: four for LMS and HSS, six for Falcon-1024 |
 | `vectors/negative_vectors.json` | 20 | earlier set: LMS, HSS, Falcon-512, ETHFALCON (Keccak) and ML-DSA-44 |
 
+`vectors/adapted/` holds the cases exactly as the registered test ran them on its four verifiers, remade for the parameter set, hash and byte format of each: `source` is the round (`r1`, `r2`, `r3`), `others` for published cases or `honest` and `official` for valid signatures.
+
 Each file is a JSON list. A record has `scheme`, `check` (what it targets; `id` and `note` in the earlier set) and `expected`, which is `reject` or `accept`. Bytes are hex with a `0x` prefix.
 
 | Scheme | Input fields |
@@ -43,7 +45,9 @@ Passing does not show that a verifier is correct: the vectors cover the checks w
 | caught by rounds 1 and 2 | 15 | 10 | 6 | 7 | 38 |
 | **caught by rounds 1, 2 and 3** | **15** | **13** | **6** | **7** | **41 (75%)** |
 
-Three language models (Claude Fable, GPT Astra, Gemini) judged which survivors can change an answer; all answers are in `results/holdout_judge.csv`. Of the 55, 46 are shown by an input that some detector found and 9 rest on the judges alone. On Atlas the vectors do no better than the fuzzer that knows the fields.
+Three of the 41 catches (two on Tetration, one on QuantumAccount) are edits that repair the original: it refuses a valid signature whose norm is exactly on the bound, the edited code accepts it. The registered rule counts any changed answer. Without them the vectors catch 38 of 55 (69%), or 38 of 52 if these edits leave both counts (73%).
+
+Three language models (Claude Fable, GPT Astra, Gemini) judged which survivors can change an answer; all answers are in `results/holdout_judge.csv`. Of the 55, 46 are shown by an input that some detector found. For the other nine, `results/holdout_witness.csv` names an input written after reading the edit. `results/holdout_excluded.csv` gives an argument for each of the 60 survivors left out; no person has checked them yet. On Atlas the vectors do no better than the fuzzer that knows the fields.
 
 The vectors were also run on old versions of public verifiers: they show seven of the eight published faults we found in the histories (`results/real_faults.csv`). They miss a sign fault in Tetration's Falcon. Three of the eight were known before the vectors were written.
 
@@ -63,7 +67,7 @@ Every single edit of five kinds was made to the decision code of three Solidity 
 | caught by rounds 1 and 2 | 40 | 29 | 44 | **29** |
 | caught by rounds 1, 2 and 3 | 40 | 29 | 51 | 36 |
 
-Bold numbers are blind tests: the vectors were fixed before those mutants were run. The others show only what can be caught. In the two blind tests the repositories' own tests catch 29 (SKALE, against 33 for round 1) and 17 (KBryan, against 18). The judgement of which mutants count was made by one person reading the code. `results/trace.csv` maps every vector to its clause and to the mutants it catches.
+Bold numbers are blind tests: the vectors were fixed before those mutants were run. The others show only what can be caught. In the two blind tests the repositories' own tests catch 29 (SKALE, against 33 for round 1) and 17 (KBryan, against 18). The judgement of which mutants count was made by a Claude model working with the author. `results/trace.csv` maps every vector to its clause and to the mutants it catches.
 
 The expected answers were checked on Cisco's `hash-sigs` and on the reference code of the Falcon submission: 96 of the 114 vectors fit one of them, and all 96 agree (`results/cref_check.csv`).
 
@@ -86,10 +90,13 @@ Needs Python 3.10 or later with numpy, [Foundry](https://github.com/foundry-rs/f
     python scripts/judged.py && python scripts/auto_tables.py    # the tables
     python scripts/holdout.py atlas mutants    # registered test: atlas, coldai, quantum or tetration; then blind and fields
     python scripts/holdout_suite.py            # the repositories' own tests
+    python scripts/holdout_witness.py          # inputs for the nine mutants no detector shows
+    python scripts/holdout_excluded.py         # arguments for the 60 left out
+    python scripts/holdout_medusa.py atlas 3600 5    # needs Medusa 1.5.1 and solc 0.8.30 (as solc-real.exe) in tools/medusa
     python scripts/holdout_summary.py          # the first table above
     python scripts/cref_check.py                           # reference code in C; needs `ziglang` from PyPI in tools/zig-env
 
-`PQ_TOOLS`, `FORGE` and `HALMOS` set the tool folder and the programs. `MUTANT_WORKERS` sets the number of parallel forge runs (default 2). The scripts were written and run on Windows with Git Bash. `fetch.sh` has been checked for its commits, file hashes and copies, but not run from an empty folder yet.
+`PQ_TOOLS`, `FORGE` and `HALMOS` set the tool folder and the programs. `MUTANT_WORKERS` sets the number of parallel forge runs (default 2). The scripts were written and run on Windows with Git Bash. From an empty folder, `fetch.sh` followed by `holdout.py coldai mutants` gave the same file as `results/holdout_coldai.csv`; the other three registered targets were checked there on the original code only.
 
 `holdout_judge.py` calls the command line programs of the three models and needs an account for each. `real_faults.py` needs full clones of the verifiers under `tools/src/history`.
 
