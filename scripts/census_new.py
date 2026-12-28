@@ -180,7 +180,7 @@ def plus_q(v):
 def shapes(ok, n=512):
     """Packed-format checks from one honest case: (check, m, t, words of s2, key edit). Key edits: 1 field + q, 2 one word more, 3 one word less."""
     m, t, s, _ = ok
-    w = s                                                  # this verifier takes the coefficients one by one
+    w = K.words(s)
     return [("s2 field written as x + q", m, t, K.words(plus_q(s)), 0), ("key field written as x + q", m, t, w, 1), (f"{n // 16 + 1} words of s2", m, t, w + [0], 0),
             (f"{n // 16 + 1} words of key", m, t, w, 2), (f"{n // 16 - 1} words of key", m, t, w, 3),
             ("salt byte moved to the message", t[39:] + m, t[:39], w, 0), ("message byte moved to the salt", m[1:], t + m[:1], w, 0)]

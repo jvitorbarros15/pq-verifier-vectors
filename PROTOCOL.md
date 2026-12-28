@@ -48,4 +48,11 @@ We read the public history of the verifiers in the paper's tables and take every
 
 ## Deviations
 
-None yet. Any change is listed here with its reason.
+All dated 27 December 2026.
+
+- **Bug in `census_new.py`, not in what the four targets use.** `shapes()`, which adapts five vectors to ZKNOX's packed format, sent 512 coefficients of s2 in place of 32 words, so those vectors were refused for their length. The bug came in before commit 63d8b58 and touched one row of the census, the two verifiers of ETHFALCON's main branch. With the fix two of 447 answers change, both from a revert to `false` on the key field x + q, and no row of the paper changes. We found it because the real-fault runs reverted where the fixed code answers `false`. The vectors are the same, and the four targets do not call `shapes()`.
+- **Judges, wording.** The first wording asked for an input that shows the difference. GPT Astra refused it. We stopped all three judges, threw their answers away before reading the result, asked for a verdict and a reason only, and started again with one wording for all. GPT Astra still refused some batches; each batch gets up to three tries with the same text.
+- **Judges, clarifications in the prompt.** The call has far more gas than the original needs, the helper contract is the genuine one, and an input that takes a hash collision or a preimage to find does not count.
+- **All survivors are judged**, the caught ones too, not only a sample of them.
+- **Repository tests.** ColdAI has none for its verifier and Atlas's cases are already among the vectors by others. QuantumAccount's test file does not build at the commit we use: one of its three tests calls functions that its mock file no longer has. We ran the other two.
+- **Real faults.** Commits of format changes, of code before the first version that verifies a signature, of the key recovery mode, and of a decoder that only tests call are left out.

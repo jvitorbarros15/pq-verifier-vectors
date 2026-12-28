@@ -26,7 +26,28 @@ A verifier passes if it accepts every `accept` record and returns false or rever
 
 Passing does not show that a verifier is correct: the vectors cover the checks we listed, and single edits exist that they miss.
 
-## Main result
+## Main result: a test registered in advance
+
+`PROTOCOL.md` was public (commit `72b5a7b`) before any mutant of these four verifiers was run. The vectors did not change after that. Its section "Deviations" lists what went differently.
+
+| | Atlas LMS | ColdAI LMS | QuantumAccount Falcon | Tetration Falcon | Total |
+|---|---:|---:|---:|---:|---:|
+| Mutants that compile | 245 | 234 | 88 | 64 | 631 |
+| Survive the valid vectors | 50 | 33 | 13 | 19 | 115 |
+| can change an answer | 24 | 13 | 9 | 9 | 55 |
+| caught by failing vectors of others | 4 | – | 0 | – | 4 |
+| caught by the repository's own tests | – | – | 0 | 2 | 2 |
+| caught by a blind fuzzer, mean of 10 runs | 9.2 | 4.0 | 1.0 | 2.0 | 16.2 |
+| caught by a fuzzer that knows the fields, mean of 10 runs | 15.5 | 9.4 | 0.1 | 0.2 | 25.2 |
+| caught by round 1 | 15 | 9 | 3 | 7 | 34 |
+| caught by rounds 1 and 2 | 15 | 10 | 6 | 7 | 38 |
+| **caught by rounds 1, 2 and 3** | **15** | **13** | **6** | **7** | **41 (75%)** |
+
+Three language models (Claude Fable, GPT Astra, Gemini) judged which survivors can change an answer; all answers are in `results/holdout_judge.csv`. Of the 55, 46 are shown by an input that some detector found and 9 rest on the judges alone. On Atlas the vectors do no better than the fuzzer that knows the fields.
+
+The vectors were also run on old versions of public verifiers: they show seven of the eight published faults we found in the histories (`results/real_faults.csv`). They miss a sign fault in Tetration's Falcon. Three of the eight were known before the vectors were written.
+
+## Earlier results
 
 Every single edit of five kinds was made to the decision code of three Solidity verifiers. A fourth, KBryan's for LMS and HSS, was mutated only after rounds 1 and 2 were fixed. `scripts/judged.py` says which surviving mutants can change an answer, and `scripts/auto_tables.py` prints the counts below them.
 
@@ -42,7 +63,7 @@ Every single edit of five kinds was made to the decision code of three Solidity 
 | caught by rounds 1 and 2 | 40 | 29 | 44 | **29** |
 | caught by rounds 1, 2 and 3 | 40 | 29 | 51 | 36 |
 
-Bold numbers are blind tests: the vectors were fixed before those mutants were run. The others show only what can be caught. The judgement of which mutants count was made by one person reading the code. `results/trace.csv` maps every vector to its clause and to the mutants it catches.
+Bold numbers are blind tests: the vectors were fixed before those mutants were run. The others show only what can be caught. In the two blind tests the repositories' own tests catch 29 (SKALE, against 33 for round 1) and 17 (KBryan, against 18). The judgement of which mutants count was made by one person reading the code. `results/trace.csv` maps every vector to its clause and to the mutants it catches.
 
 The expected answers were checked on Cisco's `hash-sigs` and on the reference code of the Falcon submission: 96 of the 114 vectors fit one of them, and all 96 agree (`results/cref_check.csv`).
 
@@ -63,12 +84,17 @@ Needs Python 3.10 or later with numpy, [Foundry](https://github.com/foundry-rs/f
     python scripts/auto_mutants.py lms --atlas             # the Atlas wallet's LMS cases
     python scripts/auto_suite.py lms                       # the repository's own tests
     python scripts/judged.py && python scripts/auto_tables.py    # the tables
+    python scripts/holdout.py atlas mutants    # registered test: atlas, coldai, quantum or tetration; then blind and fields
+    python scripts/holdout_suite.py            # the repositories' own tests
+    python scripts/holdout_summary.py          # the first table above
     python scripts/cref_check.py                           # reference code in C; needs `ziglang` from PyPI in tools/zig-env
 
 `PQ_TOOLS`, `FORGE` and `HALMOS` set the tool folder and the programs. `MUTANT_WORKERS` sets the number of parallel forge runs (default 2). The scripts were written and run on Windows with Git Bash. `fetch.sh` has been checked for its commits, file hashes and copies, but not run from an empty folder yet.
+
+`holdout_judge.py` calls the command line programs of the three models and needs an account for each. `real_faults.py` needs full clones of the verifiers under `tools/src/history`.
 
 The `census_*.py` scripts run the vectors on other public verifiers. They expect work copies prepared under `tools/build/census`, so they show the method and do not run after `fetch.sh` alone.
 
 ## Third-party code
 
-No verifier is copied here. `fetch.sh` clones SKALE's `lms-solidity`, `mldsa-solidity` and `fndsa-solidity`, ZKNOX's `ETHFALCON` and KBryan's `post-quantum-agent-authority` at fixed commits, and downloads test files of NIST's ACVP server, Wycheproof, Botan and Atlas, each under its own license. All mutants are edits to local copies. `falcon_signer.py` makes test keys only; it is not safe for real ones.
+No verifier is copied here. `fetch.sh` clones SKALE's `lms-solidity`, `mldsa-solidity` and `fndsa-solidity`, ZKNOX's `ETHFALCON` KBryan's `post-quantum-agent-authority`, Atlas's `atlas-omni-wallet`, ColdAI's `quantum-safe-hbar`, Cointrol's `QuantumAccount` and Tetration's `falcon-solidity` at fixed commits, and downloads test files of NIST's ACVP server, Wycheproof, Botan and Atlas, each under its own license. All mutants are edits to local copies. `falcon_signer.py` makes test keys only; it is not safe for real ones.
