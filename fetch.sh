@@ -15,6 +15,7 @@ get skale skalenetwork/mldsa-solidity 088fee2
 get falcon8 ZKNoxHQ/ETHFALCON 78e591f
 get census-ext/fndsa-solidity skalenetwork/fndsa-solidity 54a14f2
 get census-ext/post-quantum-agent-authority KBryan/post-quantum-agent-authority 3744fc8
+get census-ext/atlas-omni-wallet Atlas3DSS/atlas-omni-wallet bf6cdfb  # holds the copy of hash-sigs that cref_check.py builds
 
 for f in LMS-sigVer-1.0:298bf08f3dab576483b731dc58a4feab18b93e1e741bc6192133285962cf77dd LMS-sigVer-SP800-208:015bb30cb60d4fb24bc69d0cb074965c5fd10d1c70b01d09a5914d4947e2dedf; do
   raw "acvp-lms/${f%%:*}.json" "usnistgov/ACVP-Server/3adf083/gen-val/json-files/${f%%:*}/internalProjection.json" "${f##*:}"

@@ -161,7 +161,7 @@ def checks(name):
         s, hss = v["scheme"], v["scheme"] == "HSS"
         if name in ("lms", "kbryan") and s in ("LMS", "HSS"):
             c = dict(hss=hss, p=v["publicKey"], m=v["message"], s=v["signature"])
-        elif name == "fndsa" and s in ("Falcon-512", "Falcon-512 encoded"):
+        elif name == "fndsa" and s in ("Falcon-512", "Falcon-512 encoded", "Falcon-1024 encoded"):
             c = dict(p=v["publicKey"], m=v["message"], s=v["signature"])
         elif name == "falcon8" and s in ("Falcon-512", "Falcon-512 packed"):
             c = dict(m=v["message"], t=v["salt"], s=v["s2"], h=v["ntth"])
@@ -283,19 +283,24 @@ def sites(text, lo, hi):
     return out
 
 
+def mutants(t):
+    """(file, operator, line, old, new, text of the mutant, id) for every site of a target."""
+    pool = []
+    for f in [t["file"], *t["extra"]]:
+        text = (t["base"] / f).read_text(encoding="utf-8")
+        skip = range(text.index(t["skip"][0]), text.index(t["skip"][1])) if "skip" in t else ()
+        for op, i, j, new in sites(text, t["lo"] if f == t["file"] else None, t["hi"] if f == t["file"] else None):
+            if i not in skip:
+                pool.append((f, op, text.count("\n", 0, i) + 1, text[i:j], new, text[:i] + new + text[j:], hashlib.sha256(f"{f}{i}{new}".encode()).hexdigest()[:6]))
+    return pool
+
+
 def main():
     name = sys.argv[1]
     n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 60
     t = TARGETS[name]()
     files = [t["file"], *t["extra"]]
-    pool = []
-    for f in files:
-        text = (t["base"] / f).read_text(encoding="utf-8")
-        skip = range(text.index(t["skip"][0]), text.index(t["skip"][1])) if "skip" in t else ()
-        for op, i, j, new in sites(text, t["lo"] if f == t["file"] else None, t["hi"] if f == t["file"] else None):
-            if i in skip:
-                continue
-            pool.append((f, op, text.count("\n", 0, i) + 1, text[i:j], new, text[:i] + new + text[j:], hashlib.sha256(f"{f}{i}{new}".encode()).hexdigest()[:6]))
+    pool = mutants(t)
     from collections import Counter
     print(name, "sites", len(pool), dict(Counter(p[1] for p in pool)), "cases", dict(Counter((c[0], c[2]) for c in t["cases"])), flush=True)
     if "--list" in sys.argv:

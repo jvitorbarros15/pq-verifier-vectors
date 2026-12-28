@@ -1,0 +1,412 @@
+target,id,line,operator,can,cls,why,third,ours_before,round1,round2,round3,suite,proofs
+lms,lms-dc6a28,64,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-b4106e,66,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+lms,lms-18c2e6,67,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-a5605d,69,guard deleted,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+lms,lms-1315bf,76,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-8b95f8,80,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-b0a18c,84,guard deleted,True,changes an answer,shown by a vector,False,True,True,False,False,False,False
+lms,lms-6f27fa,123,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-7d25cd,127,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-1753b7,128,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,True,True
+lms,lms-3fc292,130,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-e10053,132,guard deleted,True,changes an answer,shown by a vector,False,False,True,True,False,True,True
+lms,lms-d7c62d,134,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-0a415e,136,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-78085e,137,guard deleted,True,changes an answer,shown by a vector,True,False,True,True,False,True,True
+lms,lms-fe38dc,138,guard deleted,True,changes an answer,shown by a vector,True,True,True,False,False,True,True
+lms,lms-b8c99d,139,guard deleted,True,changes an answer,shown by a vector,False,False,True,True,False,False,True
+lms,lms-aa4ef8,146,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-b48398,148,guard deleted,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-a327ba,150,guard deleted,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-a77eea,152,guard deleted,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-0d483d,158,guard deleted,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-d6d227,160,guard deleted,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-c70285,330,guard deleted,True,changes an answer,shown by a vector,True,True,True,True,False,True,False
+lms,lms-f9c9b5,158,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-f7cee9,246,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-cc01fe,80,logic,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-79e714,41,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-c5ac4b,128,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,True
+lms,lms-0af889,123,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-1a422c,279,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-0c47d3,66,logic,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+lms,lms-8398a2,146,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-575293,335,constant,False,equivalent,bits of I that a later store overwrites,False,False,False,False,False,False,False
+lms,lms-7f05f8,132,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,True
+lms,lms-3f9eb1,335,constant,False,equivalent,bits of I that a later store overwrites,False,False,False,False,False,False,False
+lms,lms-796526,252,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-01c665,130,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-2456ab,315,constant,False,equivalent,"output size of the SHA-256 call, which returns 32 bytes",False,False,False,False,False,False,False
+lms,lms-3603d1,49,constant,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-2802aa,158,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-960ab2,340,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-98f633,340,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+lms,lms-fe4882,138,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,True
+lms,lms-38a2d2,137,comparison,True,changes an answer,shown by a vector,True,False,True,False,False,True,True
+lms,lms-16848d,136,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-b14d01,267,comparison,False,equivalent,an extra chain step written past the hashed range,False,False,False,False,False,False,False
+lms,lms-7e426d,146,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-ea48b0,148,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-321b6c,43,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-4d1930,171,constant,False,equivalent,"argument read only past n bytes, never reached in the checksum",False,False,False,False,False,False,False
+lms,lms-5e1258,315,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-c82628,64,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-3d7ace,152,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-eca076,43,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-f8f131,76,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-1f7628,80,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-220cdc,138,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,True
+lms,lms-98e67c,39,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-443a6b,67,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-5ccdd5,138,logic,True,changes an answer,shown by a vector,True,True,True,False,False,True,True
+lms,lms-a8079b,69,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+lms,lms-b57e10,44,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+lms,lms-9f4413,128,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,True,True
+lms,lms-01835b,228,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-ed2bd0,260,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-1abd33,64,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-9ce874,76,logic,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-3d1504,136,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-6eae45,44,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+lms,lms-9c6317,315,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-e7ec49,132,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,True,True
+lms,lms-6ab9a6,183,comparison,False,equivalent,branch reached only when the index is at least n,False,False,False,False,False,False,False
+lms,lms-b9ca1a,67,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-d31bfc,146,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-542ae7,160,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-ec8ce6,150,comparison,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-a3be1a,299,constant,False,equivalent,"output size of the SHA-256 call, which returns 32 bytes",False,False,False,False,False,False,False
+lms,lms-74ecb1,40,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-359a3f,123,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-20b533,130,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-a2ae01,137,comparison,True,changes an answer,shown by a vector,True,False,False,True,False,False,True
+lms,lms-fd0b23,340,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+lms,lms-50081e,80,arithmetic,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-368bfd,261,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-4ebf17,158,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-aa87f5,146,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-2a9706,299,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-47dd13,340,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-471b16,37,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-4b67d7,279,constant,False,equivalent,"output size of the SHA-256 call, which returns 32 bytes",False,False,False,False,False,False,False
+lms,lms-ab5867,66,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+lms,lms-6f3674,139,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,True
+lms,lms-372dfd,261,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-de7450,36,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-a521f9,138,constant,True,changes an answer,shown by a vector,False,False,True,False,False,False,True
+lms,lms-f313fb,44,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+lms,lms-61f8b4,130,comparison,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-a7e26e,228,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-7a7b8c,340,arithmetic,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-0ff491,66,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-46eeac,50,constant,False,equivalent,type 9 is caught by the branch before,False,False,False,False,False,False,False
+lms,lms-1ccb2c,158,arithmetic,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-93be1f,228,constant,False,equivalent,"output size of the SHA-256 call, which returns 32 bytes",False,False,False,False,False,False,False
+lms,lms-57d455,44,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+lms,lms-2404f3,299,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-bb7ac4,38,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-7c42df,340,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-9a5761,51,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+lms,lms-1bf38a,150,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-41a3f4,150,arithmetic,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-273b99,69,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+lms,lms-881e73,261,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-43c083,252,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-37f734,246,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-cd945e,150,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-aa371c,136,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-f2714f,42,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-6027f1,51,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+lms,lms-8dc96e,261,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-6838e0,50,logic,True,changes an answer,shown by a vector,False,False,False,True,False,True,True
+lms,lms-145885,50,constant,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-ccbaed,252,constant,False,equivalent,"output size of the SHA-256 call, which returns 32 bytes",False,False,False,False,False,False,False
+lms,lms-e7276f,158,comparison,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-9fb8b5,123,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-8d41ae,138,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,True
+lms,lms-357951,150,constant,False,redundant,"length helpers: the caller or parseLMS rejects the same inputs, or the changed value goes with false",False,False,False,False,False,False,True
+lms,lms-d83ae3,64,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+lms,lms-cdd0fa,139,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,True
+lms,lms-7777b9,279,constant,False,equivalent,"revert data of a SHA-256 call, which does not fail",False,False,False,False,False,False,False
+lms,lms-523938,340,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-bc12ee,340,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-006f32,340,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-3e2734,260,constant,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-23657d,246,arithmetic,False,equivalent,size of a scratch allocation,False,False,False,False,False,False,False
+lms,lms-a24c28,67,constant,False,redundant,a later length or parameter check rejects the same inputs,False,False,False,False,False,False,False
+fndsa,fndsa-b38f1b,49,guard deleted,False,equivalent,an empty key reverts instead of returning false,False,False,False,False,False,True,False
+fndsa,fndsa-fdbf7c,51,guard deleted,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+fndsa,fndsa-98c0b8,52,guard deleted,True,changes an answer,shown by a vector,True,False,True,False,False,True,False
+fndsa,fndsa-7d4a1e,55,guard deleted,True,changes an answer,shown by a vector,False,False,True,True,False,False,False
+fndsa,fndsa-0e3beb,61,guard deleted,True,changes an answer,shown by a vector,True,False,True,True,False,True,False
+fndsa,fndsa-db2e04,76,guard deleted,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-7ad9c3,111,guard deleted,False,redundant,a later length check or the decoder rejects the same inputs,False,False,False,False,False,False,False
+fndsa,fndsa-810399,85,guard deleted,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+fndsa,fndsa-3b6052,92,guard deleted,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-fe4961,121,guard deleted,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+fndsa,fndsa-2e36dc,146,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-5083f6,156,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-c959e4,160,guard deleted,True,changes an answer,shown by a vector,True,False,True,False,False,True,False
+fndsa,fndsa-8e7943,163,guard deleted,True,changes an answer,shown by a vector,True,False,True,True,False,True,False
+fndsa,fndsa-a0c30a,131,guard deleted,True,changes an answer,shown by a vector,True,False,False,True,False,True,False
+fndsa,fndsa-45ae09,142,guard deleted,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+fndsa,fndsa-09f7d7,194,comparison,False,equivalent,the counter never passes n,False,False,False,False,False,False,False
+fndsa,fndsa-46fde0,92,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-e63c15,38,constant,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-53a4d8,141,constant,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+fndsa,fndsa-d4dd4c,162,comparison,True,stricter only,can only add a rejection (for 249 the norm only grows),False,False,False,False,False,False,False
+fndsa,fndsa-132d2c,141,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-e2952c,52,logic,True,changes an answer,shown by a vector,True,False,True,False,False,True,False
+fndsa,fndsa-3e0395,76,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+fndsa,fndsa-c18f58,52,constant,False,redundant,a later length check or the decoder rejects the same inputs,False,False,False,False,False,False,False
+fndsa,fndsa-045820,247,arithmetic,True,changes an answer,shown by a vector,True,True,True,True,True,True,False
+fndsa,fndsa-1b9e24,59,comparison,True,changes an answer,shown by a vector,True,False,True,False,False,True,False
+fndsa,fndsa-72dd7c,49,comparison,False,equivalent,the same test on an unsigned value,False,False,False,False,False,False,False
+fndsa,fndsa-0234e7,76,comparison,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-21437a,141,constant,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-a7d3b3,51,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+fndsa,fndsa-7d3656,49,constant,False,equivalent,an empty key reverts instead of returning false,False,False,False,False,False,True,False
+fndsa,fndsa-6ebd5b,162,constant,True,changes an answer,shown by a vector,True,False,False,True,False,True,False
+fndsa,fndsa-4c1b92,52,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-0ab305,76,comparison,False,redundant,a later length check or the decoder rejects the same inputs,False,False,False,False,False,False,False
+fndsa,fndsa-447b62,92,arithmetic,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-203ee0,51,logic,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+fndsa,fndsa-c1326a,203,comparison,False,equivalent,the counter never passes n,False,False,False,False,False,False,False
+fndsa,fndsa-00dd6f,163,constant,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+fndsa,fndsa-5f2bc4,120,comparison,True,reads past the input,reads one byte past the signature body,False,False,False,False,False,False,False
+fndsa,fndsa-7e4dfa,128,constant,False,equivalent,any non-zero value is true,False,False,False,False,False,False,False
+fndsa,fndsa-0123a8,25,constant,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+fndsa,fndsa-2e2503,37,constant,False,equivalent,p.n is never read,False,False,False,False,False,False,False
+fndsa,fndsa-9faf9f,249,comparison,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-7568c4,185,constant,False,equivalent,the extra byte is overwritten by the message,False,False,False,False,False,False,False
+fndsa,fndsa-c91c86,91,arithmetic,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-86c951,249,constant,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-ce4807,111,comparison,False,equivalent,the same test on an unsigned value,False,False,False,False,False,False,False
+fndsa,fndsa-f86de6,181,constant,False,equivalent,extra hash coefficients that are never read,False,False,False,False,False,False,False
+fndsa,fndsa-ba3324,52,comparison,True,changes an answer,shown by a vector,True,False,True,False,False,True,False
+fndsa,fndsa-f9053b,134,constant,False,equivalent,proved by exhaustion (refill_equiv.py): the refill starts from an empty buffer,False,False,False,False,False,False,False
+fndsa,fndsa-602b03,37,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+fndsa,fndsa-c52098,247,constant,True,changes an answer,shown by a vector,False,False,True,True,True,False,False
+fndsa,fndsa-4d96f1,38,comparison,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-bf93a0,84,constant,False,equivalent,"the offset is even, so bit 0 is never set",False,False,False,False,False,False,False
+fndsa,fndsa-0030cc,253,comparison,True,changes an answer,shown by a vector,False,False,True,True,True,False,False
+fndsa,fndsa-219899,37,constant,False,equivalent,p.n is never read,False,False,False,False,False,False,False
+fndsa,fndsa-143aa3,91,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-b95af2,80,comparison,True,stricter only,can only add a rejection (for 249 the norm only grows),False,False,False,False,False,False,False
+fndsa,fndsa-7e0214,116,constant,False,equivalent,the extra bit leaves the 16-bit window before it is read,False,False,False,False,False,False,False
+fndsa,fndsa-829604,92,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-92263c,111,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+fndsa,fndsa-f991c6,52,comparison,False,redundant,a later length check or the decoder rejects the same inputs,False,False,False,False,False,False,False
+fndsa,fndsa-d26a0b,38,comparison,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-90de8a,52,constant,False,redundant,a later length check or the decoder rejects the same inputs,False,False,False,False,False,False,False
+fndsa,fndsa-3a5b50,37,constant,True,changes an answer,shown by a vector,False,False,True,True,False,False,False
+fndsa,fndsa-2a4058,156,constant,True,changes an answer,shown by a vector,False,False,True,True,True,True,False
+fndsa,fndsa-310b89,243,constant,True,changes an answer,shown by a vector,True,True,True,True,True,True,False
+fndsa,fndsa-b4ffb0,38,constant,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-47610e,146,constant,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-20d022,91,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-260f9c,156,constant,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-9cb7c4,38,constant,False,equivalent,the field n of the parameters is never read,False,False,False,False,False,False,False
+fndsa,fndsa-e5bd06,111,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+fndsa,fndsa-efd198,91,arithmetic,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-18b818,92,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-fc6af2,85,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+fndsa,fndsa-c5bd81,142,constant,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+fndsa,fndsa-16fcaf,59,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+fndsa,fndsa-2e9cee,38,constant,False,equivalent,the field n of the parameters is never read,False,False,False,False,False,False,False
+fndsa,fndsa-db9abf,111,constant,False,equivalent,"a value returned with false, never read",False,False,False,False,False,False,False
+fndsa,fndsa-983124,131,constant,True,changes an answer,shown by a vector,True,False,False,True,False,True,False
+fndsa,fndsa-37b66a,130,comparison,True,reads past the input,reads one byte past the signature body,False,False,False,False,False,False,False
+fndsa,fndsa-d715e2,85,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+fndsa,fndsa-490e35,92,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-ac07bb,160,constant,True,changes an answer,shown by a vector,True,False,True,False,False,True,False
+fndsa,fndsa-99f3fd,51,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+fndsa,fndsa-1c49d8,247,constant,True,changes an answer,shown by a vector,False,False,True,True,True,False,False
+fndsa,fndsa-7d401a,91,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-16aa54,121,constant,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+fndsa,fndsa-d0a875,76,constant,False,equivalent,the same length for n divisible by 8,False,False,False,False,False,False,False
+fndsa,fndsa-21ba51,163,constant,True,changes an answer,shown by a vector,True,False,True,True,False,True,False
+fndsa,fndsa-9322e0,79,constant,False,equivalent,any non-zero value is true,False,False,False,False,False,False,False
+fndsa,fndsa-ea7c4f,249,constant,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+fndsa,fndsa-cf1eea,92,constant,False,redundant,"verify always passes a key body of 14n/8 bytes, so the branch is not reached",False,False,False,False,False,True,False
+fndsa,fndsa-66731a,37,constant,True,changes an answer,shown by a vector,False,False,True,True,False,False,False
+falcon8,falcon8-02849e,59,guard deleted,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-3ff0bf,229,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+falcon8,falcon8-cb6471,231,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+falcon8,falcon8-0ff35a,246,guard deleted,False,redundant,the entry contract checks both lengths first,False,False,False,False,False,False,False
+falcon8,falcon8-80c600,30,guard deleted,False,helper contract,constructor check of the helper,False,False,False,False,False,True,False
+falcon8,falcon8-0e6630,45,guard deleted,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-041941,47,guard deleted,True,changes an answer,shown by a vector,False,True,True,True,False,True,False
+falcon8,falcon8-2456c0,48,guard deleted,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-8ae541,49,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+falcon8,falcon8-41d418,149,constant,False,equivalent,buffer size or a uniform shift of the buffer,False,False,False,False,False,False,False
+falcon8,falcon8-9d6369,107,constant,False,equivalent,buffer size or a uniform shift of the buffer,False,False,False,False,False,False,False
+falcon8,falcon8-1dc667,57,comparison,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-c08304,231,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+falcon8,falcon8-0c2bfd,196,constant,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-d0b1c8,185,comparison,False,equivalent,the counter never passes the length,False,False,False,False,False,False,False
+falcon8,falcon8-23023d,246,comparison,False,redundant,the entry contract checks both lengths first,False,False,False,False,False,False,False
+falcon8,falcon8-60acaa,117,constant,False,equivalent,the replicated path is never taken,False,False,False,False,False,False,False
+falcon8,falcon8-a0a984,152,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-067bde,48,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-cdda7f,212,comparison,False,equivalent,the counter never passes the length,False,False,False,False,False,False,False
+falcon8,falcon8-23bd74,107,constant,False,equivalent,"a buffer one byte off, in memory that a call has not used before",False,False,False,False,False,True,False
+falcon8,falcon8-75d839,57,comparison,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-3bb196,188,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-be2738,181,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-d4d877,246,comparison,False,redundant,the entry contract checks both lengths first,False,False,False,False,False,False,False
+falcon8,falcon8-e33317,247,comparison,True,changes an answer,shown by a vector,False,False,True,True,False,False,False
+falcon8,falcon8-186fd4,45,comparison,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-04f832,206,comparison,False,equivalent,the counter never passes the length,False,False,False,False,False,False,False
+falcon8,falcon8-1a071f,197,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-82afd6,246,comparison,False,redundant,the entry contract checks both lengths first,False,False,False,False,False,False,False
+falcon8,falcon8-23f8ae,49,comparison,True,reads past the input,"a key of 31 words, completed with zeros past the calldata",False,False,False,False,False,False,False
+falcon8,falcon8-6db12a,56,constant,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-15acbe,149,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-fba07f,117,constant,False,equivalent,the replicated path is never taken,False,False,False,False,False,False,False
+falcon8,falcon8-896f57,195,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-5eb080,104,constant,False,equivalent,buffer size or a uniform shift of the buffer,False,False,False,False,False,False,False
+falcon8,falcon8-ee3525,48,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+falcon8,falcon8-a398a8,196,constant,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-98d107,231,comparison,False,equivalent,the same test on an unsigned value,False,False,False,False,False,False,False
+falcon8,falcon8-bf4f74,144,comparison,False,redundant,s1 always has 32 words,False,False,False,False,False,False,False
+falcon8,falcon8-07a4e5,104,constant,False,equivalent,"a buffer one byte short per block, in memory that a call has not used before",False,False,False,False,False,True,False
+falcon8,falcon8-a52b3f,30,comparison,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-996a9d,45,comparison,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-79b73a,178,constant,False,equivalent,bit 0 of b is always zero,False,False,False,False,False,False,False
+falcon8,falcon8-0f1069,246,logic,False,redundant,the entry contract checks both lengths first,False,False,False,False,False,False,False
+falcon8,falcon8-f10f9f,146,constant,False,equivalent,buffer size or a uniform shift of the buffer,False,False,False,False,False,False,False
+falcon8,falcon8-b6cd8c,30,comparison,False,helper contract,constructor check of the helper,False,False,False,False,False,True,False
+falcon8,falcon8-a22888,56,constant,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-f9269e,193,constant,False,equivalent,proved by exhaustion: same result on every field value,False,False,False,False,False,False,False
+falcon8,falcon8-88f322,47,comparison,True,changes an answer,shown by a vector,False,True,True,False,False,False,False
+falcon8,falcon8-bb3535,197,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-5fef22,193,constant,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-2830af,193,arithmetic,False,equivalent,every value the verifier can produce tried in lane_equiv.py,False,False,False,False,False,True,False
+falcon8,falcon8-60b4f2,229,comparison,False,equivalent,the same test on an unsigned value,False,False,False,False,False,False,False
+falcon8,falcon8-47ca28,180,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-70f1c7,47,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-2e2d09,196,arithmetic,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-bc11ba,188,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-2b71ab,246,comparison,False,redundant,the entry contract checks both lengths first,False,False,False,False,False,False,False
+falcon8,falcon8-9ac437,195,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-b7a309,57,constant,False,helper contract,"integrity or failure of the hash helper, not of the input",False,False,False,False,False,False,False
+falcon8,falcon8-074ba7,196,constant,True,changes an answer,shown by a vector,False,False,False,True,False,True,False
+falcon8,falcon8-498ddd,152,constant,True,changes an answer,shown by a vector,False,False,True,True,False,True,False
+falcon8,falcon8-b1771b,229,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+falcon8,falcon8-fb14e7,144,comparison,False,redundant,s1 always has 32 words,False,False,False,False,False,False,False
+falcon8,falcon8-564b65,49,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-5e4435,44,guard deleted,True,changes an answer,shown by a vector,False,False,False,True,True,True,False
+kbryan,kbryan-79df4e,50,guard deleted,False,equivalent,the caller always passes 56 bytes,False,False,False,False,False,False,False
+kbryan,kbryan-a68927,53,guard deleted,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-a56d8e,65,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+kbryan,kbryan-f4c132,67,guard deleted,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+kbryan,kbryan-aa181c,68,guard deleted,True,changes an answer,shown by a vector,False,False,False,False,True,True,False
+kbryan,kbryan-5e30b2,75,guard deleted,True,changes an answer,shown by a vector,True,True,True,True,True,True,False
+kbryan,kbryan-8f52a3,104,guard deleted,False,redundant,"an unknown type gives length 0, and the empty slice reverts later",False,False,False,False,False,True,False
+kbryan,kbryan-0411d2,107,guard deleted,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+kbryan,kbryan-99a937,111,guard deleted,False,redundant,"the slices that follow revert on the same inputs, or the next level rejects them",False,False,False,False,False,True,False
+kbryan,kbryan-12a5d6,128,guard deleted,True,changes an answer,shown by a vector,True,False,True,True,False,True,False
+kbryan,kbryan-d231b1,131,guard deleted,True,changes an answer,shown by a vector,True,False,True,True,False,True,False
+kbryan,kbryan-e6d0db,132,guard deleted,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+kbryan,kbryan-f4ac64,214,comparison,False,equivalent,"the extra round leaves x unchanged, and k is a power of two",False,False,False,False,False,False,False
+kbryan,kbryan-3a198b,25,constant,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-971423,224,constant,False,equivalent,the memory is not used again,False,False,False,False,False,False,False
+kbryan,kbryan-e28f28,111,arithmetic,False,redundant,"the slices that follow revert on the same inputs, or the next level rejects them",False,False,False,False,False,False,False
+kbryan,kbryan-370224,223,constant,False,equivalent,buffers still do not overlap,False,False,False,False,False,False,False
+kbryan,kbryan-6de512,131,comparison,True,changes an answer,shown by a vector,True,False,False,True,False,False,False
+kbryan,kbryan-034a74,132,constant,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+kbryan,kbryan-d8bc64,152,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-a3dbb0,65,comparison,False,redundant,a signature this short is rejected by the length check of the level,False,False,False,False,False,False,False
+kbryan,kbryan-322106,146,constant,False,equivalent,scratch memory starts elsewhere,False,False,False,False,False,False,False
+kbryan,kbryan-de63b5,128,comparison,True,changes an answer,shown by a vector,True,False,False,True,False,True,False
+kbryan,kbryan-e7ee81,68,comparison,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+kbryan,kbryan-a1f8a9,50,comparison,False,equivalent,the caller always passes 56 bytes,False,False,False,False,False,False,False
+kbryan,kbryan-38e796,68,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,True,False
+kbryan,kbryan-75da42,111,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-ee5720,224,constant,False,equivalent,the memory is not used again,False,False,False,False,False,False,False
+kbryan,kbryan-38ec2d,134,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-3af3c3,12,constant,False,equivalent,constant not used in this file,False,False,False,False,False,False,False
+kbryan,kbryan-c0089f,107,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-c69087,68,constant,False,equivalent,value returned together with false,False,False,False,False,False,True,False
+kbryan,kbryan-e6a9f9,104,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-f472ee,50,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-f4a997,51,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-b61c4a,168,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-a2b607,25,constant,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-3cb87e,66,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-ad98b7,131,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-fcc107,107,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-597410,198,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-20c9cf,260,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-c1c7c8,75,constant,False,equivalent,value returned together with false,False,False,False,False,False,True,False
+kbryan,kbryan-5ccb6e,12,constant,False,equivalent,constant not used in this file,False,False,False,False,False,False,False
+kbryan,kbryan-10f2fa,67,comparison,False,equivalent,same on an unsigned value,False,False,False,False,False,False,False
+kbryan,kbryan-4aaeca,128,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-ae8009,131,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+kbryan,kbryan-0a3879,107,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-e6f157,13,constant,False,equivalent,constant not used in this file,False,False,False,False,False,False,False
+kbryan,kbryan-b70812,65,constant,False,redundant,a signature this short is rejected by the length check of the level,False,False,False,False,False,False,False
+kbryan,kbryan-d1ff46,107,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+kbryan,kbryan-356e39,223,constant,False,equivalent,buffers still do not overlap,False,False,False,False,False,False,False
+kbryan,kbryan-00f65b,107,comparison,False,redundant,a short signature makes the slice sig[off:end] revert,False,False,False,False,False,True,False
+kbryan,kbryan-7a7821,257,arithmetic,False,equivalent,extra digits write past the p values that are hashed,False,False,False,False,False,False,False
+kbryan,kbryan-ffc14f,132,comparison,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+kbryan,kbryan-19134a,65,constant,False,equivalent,value returned together with false,False,False,False,False,False,True,False
+kbryan,kbryan-e2bfa6,131,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-0d8c5b,240,comparison,False,equivalent,a third segment writes past the p values that are hashed,False,False,False,False,False,False,False
+kbryan,kbryan-263909,67,constant,False,equivalent,value returned together with false,False,False,False,False,False,True,False
+kbryan,kbryan-faa954,104,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-2dc684,50,comparison,False,equivalent,the caller always passes 56 bytes,False,False,False,False,False,False,False
+kbryan,kbryan-1efec1,104,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-59aa37,135,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-36ead6,260,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-dd1cd2,123,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-08aa63,249,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-677e54,152,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-62469e,111,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-2be34f,173,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+kbryan,kbryan-9e381e,249,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-c6c9bb,65,logic,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+kbryan,kbryan-185d1f,168,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-669f1d,38,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-fb4649,168,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-6e4e4e,44,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-d36548,65,comparison,False,redundant,a short key makes the slice pub[4:60] revert,False,False,False,False,False,True,False
+kbryan,kbryan-2abea0,68,comparison,True,changes an answer,shown by a vector,False,False,False,False,True,True,False
+kbryan,kbryan-2943d8,240,constant,False,equivalent,a third segment writes past the p values that are hashed,False,False,False,False,False,False,False
+kbryan,kbryan-b65f63,127,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-551b9a,198,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-5a09b0,15,constant,True,changes an answer,shown by a vector,False,False,False,False,True,False,False
+kbryan,kbryan-4f840c,36,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-307f17,245,constant,False,equivalent,the extra byte falls between the two buffers,False,False,False,False,False,False,False
+kbryan,kbryan-be243d,73,comparison,False,equivalent,the counter never passes levels - 1,False,False,False,False,False,False,False
+kbryan,kbryan-22ed7d,52,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-739bf5,14,constant,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-3ba0f5,35,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-c9413f,38,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-06a00d,173,comparison,True,changes an answer,shown by a vector,True,True,True,False,False,True,False
+kbryan,kbryan-7b8fd2,128,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-9d8b38,67,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-bc0f5b,44,logic,True,changes an answer,shown by a vector,False,False,False,True,True,True,False
+kbryan,kbryan-10ca28,249,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-b2bb51,224,constant,False,equivalent,the memory is not used again,False,False,False,False,False,False,False
+kbryan,kbryan-3f2a8a,37,comparison,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-d9624a,53,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-4c5a1a,65,constant,False,redundant,a signature this short is rejected by the length check of the level,False,False,False,False,False,True,False
+kbryan,kbryan-5ea35c,111,comparison,False,redundant,"the slices that follow revert on the same inputs, or the next level rejects them",False,False,False,False,False,False,False
+kbryan,kbryan-47dc7d,152,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-0ffc6a,65,comparison,True,changes an answer,shown by a vector,False,False,True,False,False,False,False
+kbryan,kbryan-a8c154,122,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-cf02d0,198,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-a66b43,214,constant,False,equivalent,"the extra round leaves x unchanged, and k is a power of two",False,False,False,False,False,False,False
+kbryan,kbryan-94ac4f,132,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-ece885,13,constant,False,equivalent,constant not used in this file,False,False,False,False,False,False,False
+kbryan,kbryan-66db3c,128,constant,False,equivalent,bytes4 or bytes16 of a longer slice is the same,False,False,False,False,False,False,False
+kbryan,kbryan-f5f5d7,111,constant,False,equivalent,value returned together with false,False,False,False,False,False,False,False
+kbryan,kbryan-3f02c8,53,logic,True,changes an answer,shown by a vector,False,False,False,True,False,False,False
+kbryan,kbryan-d227fe,67,logic,True,changes an answer,shown by a vector,False,False,True,False,False,True,False
+kbryan,kbryan-02574e,260,constant,False,equivalent,output size or revert data of a SHA-256 call that cannot fail,False,False,False,False,False,False,False
+kbryan,kbryan-7c2b3c,214,constant,False,equivalent,"the extra round leaves x unchanged, and k is a power of two",False,False,False,False,False,False,False
+kbryan,kbryan-3c9e23,224,constant,False,equivalent,the memory is not used again,False,False,False,False,False,False,False

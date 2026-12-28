@@ -1,0 +1,115 @@
+round,scheme,check,expected,clause,lms,fndsa,falcon8,kbryan
+1,LMS,"message, first byte",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,fndsa-310b89,,kbryan-06a00d kbryan-5e30b2
+1,LMS,"message, last byte of a long one",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,fndsa-045820 fndsa-310b89,,kbryan-06a00d kbryan-5e30b2
+1,LMS,"root, first byte",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,LMS,"root, last byte",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,LMS,key identifier I,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-98f633,,,kbryan-2be34f kbryan-5e30b2
+1,LMS,randomizer C,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,LMS,first chain value,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-98f633,,,kbryan-2be34f kbryan-5e30b2
+1,LMS,last chain value,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-98f633,,,kbryan-2be34f kbryan-5e30b2
+1,LMS,first path node,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,LMS,last path node,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,LMS,"leaf number changed, in range",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,LMS,leaf number 2^h,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-5ccdd5 lms-a521f9 lms-c70285 lms-fe38dc lms-fe4882,,,kbryan-5e30b2
+1,LMS,one-time type differs from the key's,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-7f05f8 lms-e10053,,,kbryan-12a5d6 kbryan-4aaeca kbryan-5e30b2
+1,LMS,tree type differs from the key's,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-38a2d2 lms-78085e lms-c70285,,,kbryan-5e30b2 kbryan-ae8009 kbryan-d231b1
+1,LMS,24-byte one-time hash in a 32-byte tree,reject,SP 800-208 (one hash for both layers),lms-6f3674 lms-b8c99d lms-c70285,,,kbryan-5e30b2
+1,LMS,unknown one-time type,reject,"RFC 8554, Algorithm 4b (one-time signature)",,,,kbryan-5e30b2 kbryan-c9413f
+1,LMS,unknown tree type,reject,"RFC 8554, Algorithm 6a (LMS verification)",,,,kbryan-5e30b2
+1,LMS,signature one byte longer,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-5ccdd5 lms-8d41ae lms-c70285 lms-fe38dc,,,kbryan-0411d2 kbryan-5e30b2 kbryan-d1ff46
+1,LMS,"signature one byte shorter, the byte was zero",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-220cdc lms-5ccdd5 lms-c70285 lms-fe38dc,,,kbryan-5e30b2
+1,LMS,public key one byte longer,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-1753b7 lms-9f4413,,,kbryan-0ffc6a kbryan-a56d8e kbryan-c6c9bb
+1,LMS,"public key one byte shorter, the byte was zero",reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-1753b7 lms-c5ac4b,,,
+1,LMS,empty signature,reject,"RFC 8554, Algorithm 6a (LMS verification)",,,,kbryan-5e30b2
+1,LMS,empty public key,reject,"RFC 8554, Algorithm 6a (LMS verification)",,,,
+1,HSS,"HSS, upper signature broken",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-98f633 lms-b0a18c,,,kbryan-2be34f kbryan-5e30b2
+1,HSS,"HSS, middle signature broken",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-98f633 lms-b0a18c,,,kbryan-2be34f kbryan-5e30b2
+1,HSS,"HSS, last signature broken",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-fd0b23,,,kbryan-06a00d kbryan-5e30b2
+1,HSS,"HSS, fewer levels than the key says",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-273b99 lms-a5605d,,,
+1,HSS,"HSS, more levels than the key says",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-a5605d lms-a8079b,,,
+1,HSS,"HSS, nine levels",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-0c47d3 lms-b4106e,,,kbryan-3a198b kbryan-d227fe kbryan-f4c132
+1,HSS,"HSS, zero levels",reject,"RFC 8554, Section 6.3 (HSS verification)",,,,
+1,HSS,"HSS, signature one byte longer",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-5ccdd5 lms-8d41ae lms-c70285 lms-fe38dc,,,kbryan-0411d2 kbryan-5e30b2 kbryan-d1ff46
+1,HSS,"HSS, public key one byte longer",reject,"RFC 8554, Section 6.3 (HSS verification)",lms-1753b7 lms-9f4413 lms-b0a18c,,,kbryan-0ffc6a kbryan-a56d8e kbryan-c6c9bb
+1,HSS,"HSS, cut after the upper signature",reject,"RFC 8554, Section 6.3 (HSS verification)",,,,
+1,LMS,accept: last leaf,accept,"RFC 8554, Algorithm 6a (LMS verification)",,,,
+1,HSS,"accept: HSS, eight levels",accept,"RFC 8554, Section 6.3 (HSS verification)",lms-ab5867,,,kbryan-9d8b38 kbryan-a2b607
+1,Falcon-512,"message, first byte",reject,"Falcon v1.2, HashToPoint",lms-fd0b23,fndsa-310b89,,kbryan-06a00d kbryan-5e30b2
+1,Falcon-512,"message, last byte of a long one",reject,"Falcon v1.2, HashToPoint",lms-fd0b23,fndsa-045820 fndsa-310b89,,kbryan-06a00d kbryan-5e30b2
+1,Falcon-512,"salt, first byte",reject,"Falcon v1.2, HashToPoint",,fndsa-045820 fndsa-310b89,,
+1,Falcon-512,"salt, last byte",reject,"Falcon v1.2, HashToPoint",,fndsa-045820 fndsa-310b89,,
+1,Falcon-512,"s2, one coefficient",reject,"Falcon v1.2, Decompress and signature format",,fndsa-045820 fndsa-310b89,,
+1,Falcon-512,"public key, one coefficient",reject,"Falcon v1.2, public key format",,fndsa-045820 fndsa-1c49d8 fndsa-310b89,,
+1,Falcon-512,norm one above the bound,reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-1c49d8 fndsa-310b89 fndsa-3a5b50 fndsa-c52098,falcon8-1a071f falcon8-47ca28 falcon8-498ddd falcon8-896f57 falcon8-bb3535 falcon8-bc11ba falcon8-be2738,
+1,Falcon-512,norm twice the bound,reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-310b89,,
+1,Falcon-512,only the s2 half is too long,reject,"Falcon v1.2, Verify (norm bound)",,,,
+1,Falcon-512,only the s1 half is too long,reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-310b89,,
+1,Falcon-512,accept: norm on the bound,accept,"Falcon v1.2, Verify (norm bound)",,fndsa-0030cc fndsa-66731a,falcon8-15acbe falcon8-3bb196 falcon8-9ac437 falcon8-a0a984 falcon8-be2738 falcon8-e33317,
+1,Falcon-512,"accept: largest coefficient, 2047",accept,"Falcon v1.2, Decompress and signature format",,fndsa-132d2c fndsa-21437a,,
+1,Falcon-512 encoded,coefficient written as minus zero,reject,"Falcon v1.2, Decompress and signature format",,fndsa-2e36dc fndsa-47610e,,
+1,Falcon-512 encoded,coefficient of 2048,reject,"Falcon v1.2, Decompress and signature format",,fndsa-53a4d8,,
+1,Falcon-512 encoded,unused bit of the last byte set,reject,"Falcon v1.2, Decompress and signature format",,fndsa-0e3beb fndsa-260f9c fndsa-2a4058 fndsa-5083f6,,
+1,Falcon-512 encoded,last padding byte not zero,reject,"Falcon v1.2, Decompress and signature format",,fndsa-0e3beb fndsa-21ba51 fndsa-8e7943,,
+1,Falcon-512 encoded,first padding byte not zero,reject,"Falcon v1.2, Decompress and signature format",,fndsa-00dd6f fndsa-0e3beb fndsa-21ba51 fndsa-8e7943,,
+1,Falcon-512 encoded,padded one byte too long,reject,"Falcon v1.2, Decompress and signature format",,fndsa-0e3beb fndsa-16fcaf fndsa-ac07bb fndsa-c959e4,,
+1,Falcon-512 encoded,padded one byte too short,reject,"Falcon v1.2, Decompress and signature format",,fndsa-0e3beb fndsa-1b9e24 fndsa-ac07bb fndsa-c959e4,,
+1,Falcon-512 encoded,signature cut by one byte,reject,"Falcon v1.2, Decompress and signature format",,,,
+1,Falcon-512 encoded,signature header for degree 1024,reject,"Falcon v1.2, Decompress and signature format",,fndsa-4c1b92 fndsa-98c0b8 fndsa-e2952c,,
+1,Falcon-512 encoded,signature header without the format bits,reject,"Falcon v1.2, Decompress and signature format",,fndsa-98c0b8 fndsa-ba3324 fndsa-e2952c,,
+1,Falcon-512 encoded,key header for degree 1024,reject,"Falcon v1.2, public key format",,,,
+1,Falcon-512 encoded,key header with format bits,reject,"Falcon v1.2, public key format",,,,
+1,Falcon-512 encoded,key coefficient of h + q,reject,"Falcon v1.2, public key format",,fndsa-7d4a1e fndsa-810399 fndsa-d715e2,,
+1,Falcon-512 encoded,key one byte longer,reject,"Falcon v1.2, public key format",,fndsa-203ee0 fndsa-99f3fd fndsa-fdbf7c,,
+1,Falcon-512 encoded,key one byte shorter,reject,"Falcon v1.2, public key format",,,,
+1,Falcon-512 encoded,empty signature,reject,"Falcon v1.2, Decompress and signature format",,,,kbryan-5e30b2
+1,Falcon-512 encoded,empty key,reject,"Falcon v1.2, public key format",,,,
+1,Falcon-512 packed,s2 field written as x + q,reject,falcon8's documented input format,,,falcon8-3ff0bf falcon8-b1771b,
+1,Falcon-512 packed,key field written as x + q,reject,falcon8's documented input format,,,falcon8-c08304 falcon8-cb6471,
+1,Falcon-512 packed,33 words of s2,reject,falcon8's documented input format,,,falcon8-2456c0 falcon8-ee3525,
+1,Falcon-512 packed,33 words of key,reject,falcon8's documented input format,,,falcon8-564b65 falcon8-8ae541,
+1,Falcon-512 packed,salt byte moved to the message,reject,falcon8's documented input format,,,falcon8-041941 falcon8-88f322,
+2,LMS,one-time type 0 laid out as type 1,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-de7450,,,kbryan-3ba0f5 kbryan-5e30b2
+2,LMS,one-time type 0 laid out as type 2,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-471b16,,,kbryan-4f840c kbryan-5e30b2
+2,LMS,one-time type 0 laid out as type 3,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-bb7ac4,,,kbryan-3f2a8a kbryan-5e30b2
+2,LMS,one-time type 0 laid out as type 4,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-98e67c,,,kbryan-5e30b2 kbryan-669f1d
+2,LMS,one-time type 0 laid out as type 5,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-74ecb1,,,
+2,LMS,one-time type 0 laid out as type 6,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-79e714,,,
+2,LMS,one-time type 0 laid out as type 7,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-f2714f,,,
+2,LMS,one-time type 0 laid out as type 8,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-321b6c,,,
+2,LMS,one-time type 9 laid out as type 8,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-eca076,,,
+2,LMS,tree type 4 laid out with height 0,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-3603d1,,,kbryan-3f02c8 kbryan-5e30b2 kbryan-5e4435 kbryan-739bf5 kbryan-a68927 kbryan-bc0f5b
+2,LMS,tree type 15 laid out with height 30,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-145885 lms-6838e0,,,
+2,LMS,one-time type above the key's,reject,"RFC 8554, Algorithm 4b (one-time signature)",lms-e10053 lms-e7ec49,,,kbryan-12a5d6 kbryan-5e30b2 kbryan-de63b5
+2,LMS,tree type below the key's,reject,"RFC 8554, Algorithm 6a (LMS verification)",lms-78085e lms-a2ae01 lms-c70285,,,kbryan-5e30b2 kbryan-6de512 kbryan-d231b1
+2,LMS,32-byte one-time hash in a 24-byte tree,reject,SP 800-208 (one hash for both layers),lms-b8c99d lms-c70285 lms-cdd0fa,,,
+2,Falcon-512,accept: a sample of 5q - 1,accept,"Falcon v1.2, HashToPoint",,fndsa-0123a8,,
+2,Falcon-512,a sample of 5q kept,reject,"Falcon v1.2, HashToPoint",,fndsa-045820 fndsa-310b89,,
+2,Falcon-512,norm just above 2^32,reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-310b89,,
+2,Falcon-512,accept: empty message,accept,"Falcon v1.2, HashToPoint",,,,
+2,Falcon-512,accept: salt and message one byte short of a hash block,accept,"Falcon v1.2, HashToPoint",,,,
+2,Falcon-512,accept: salt and message exactly one hash block,accept,"Falcon v1.2, HashToPoint",,,,
+2,Falcon-512,accept: one coefficient of s1 is 5800,accept,"Falcon v1.2, Verify (norm bound)",,fndsa-2a4058,falcon8-5fef22,
+2,Falcon-512,"accept: norm on the bound, one coefficient of s1 is 5800",accept,"Falcon v1.2, Verify (norm bound)",,fndsa-0030cc fndsa-66731a,falcon8-15acbe falcon8-3bb196 falcon8-9ac437 falcon8-a0a984 falcon8-bb3535 falcon8-e33317,
+2,Falcon-512,"norm one above the bound, one coefficient of s1 is 5800",reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-1c49d8 fndsa-310b89 fndsa-3a5b50 fndsa-c52098,falcon8-1a071f falcon8-47ca28 falcon8-498ddd falcon8-896f57 falcon8-be2738,
+2,Falcon-512,accept: one coefficient of s1 is -5800,accept,"Falcon v1.2, Verify (norm bound)",,,falcon8-0c2bfd falcon8-2e2d09,
+2,Falcon-512,"accept: norm on the bound, one coefficient of s1 is -5800",accept,"Falcon v1.2, Verify (norm bound)",,,falcon8-47ca28 falcon8-896f57 falcon8-a398a8,
+2,Falcon-512,"norm one above the bound, one coefficient of s1 is -5800",reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-1c49d8 fndsa-310b89 fndsa-3a5b50 fndsa-c52098,falcon8-074ba7 falcon8-1a071f falcon8-498ddd falcon8-9ac437 falcon8-bc11ba,
+2,Falcon-512 encoded,key header 8,reject,"Falcon v1.2, public key format",,fndsa-602b03,,
+2,Falcon-512 encoded,second padding byte not zero,reject,"Falcon v1.2, Decompress and signature format",,fndsa-0e3beb fndsa-21ba51 fndsa-6ebd5b fndsa-8e7943,,
+2,Falcon-512 encoded,"key one byte shorter, the byte was zero",reject,"Falcon v1.2, public key format",,fndsa-203ee0 fndsa-a7d3b3 fndsa-fdbf7c,,
+2,Falcon-512 encoded,key coefficient of q,reject,"Falcon v1.2, public key format",,fndsa-7d4a1e fndsa-810399 fndsa-d715e2 fndsa-fc6af2,,
+2,Falcon-512 encoded,"signature ends before the last coefficients, which are zero",reject,"Falcon v1.2, Decompress and signature format",,fndsa-0e3beb fndsa-16aa54 fndsa-fe4961,,
+2,Falcon-512 encoded,signature cut before the closing bit of the last coefficient,reject,"Falcon v1.2, Decompress and signature format",,fndsa-983124 fndsa-a0c30a,,
+2,Falcon-512 encoded,coefficient of 2048 without its closing bit,reject,"Falcon v1.2, Decompress and signature format",,fndsa-45ae09 fndsa-c5bd81,,
+2,Falcon-512 packed,message byte moved to the salt,reject,falcon8's documented input format,,,falcon8-041941 falcon8-70f1c7,
+2,Falcon-512 packed,"31 words of s2, the next calldata word completes it",reject,falcon8's documented input format,,,falcon8-067bde falcon8-2456c0,
+3,LMS,"leaf number 2^h, path of h nodes",reject,"RFC 8554, Algorithm 6a (LMS verification)",,,,kbryan-034a74 kbryan-5e30b2 kbryan-e6d0db kbryan-ffc14f
+3,LMS,24-byte tree type laid out with 32-byte nodes and height 30,reject,"RFC 8554, Algorithm 6a (LMS verification)",,,,kbryan-5a09b0 kbryan-5e30b2 kbryan-5e4435 kbryan-bc0f5b
+3,HSS,"HSS, level count in the signature one lower",reject,"RFC 8554, Section 6.3 (HSS verification)",,,,kbryan-aa181c kbryan-e7ee81
+3,HSS,"HSS, level count in the signature one higher",reject,"RFC 8554, Section 6.3 (HSS verification)",,,,kbryan-2abea0 kbryan-aa181c
+3,Falcon-1024 encoded,"accept: Falcon-1024, norm on the bound",accept,"Falcon v1.2, Verify (norm bound)",,fndsa-0030cc fndsa-2a4058 fndsa-b4ffb0,,
+3,Falcon-1024 encoded,"Falcon-1024, norm one above the bound",reject,"Falcon v1.2, Verify (norm bound)",,fndsa-045820 fndsa-1c49d8 fndsa-310b89 fndsa-c52098 fndsa-e63c15,,
+3,Falcon-1024 encoded,"accept: Falcon-1024, norm on the bound, one coefficient of s1 is 6144",accept,"Falcon v1.2, Verify (norm bound)",,fndsa-86c951 fndsa-9faf9f,,
+3,Falcon-1024 encoded,"accept: Falcon-1024, norm on the bound, one coefficient of s1 is -6144",accept,"Falcon v1.2, Verify (norm bound)",,fndsa-ea7c4f,,
+3,Falcon-1024 encoded,Falcon-1024 key with header 8,reject,"Falcon v1.2, public key format",,fndsa-d26a0b,,
+3,Falcon-1024 encoded,Falcon-1024 key with header 11,reject,"Falcon v1.2, public key format",,fndsa-4d96f1,,

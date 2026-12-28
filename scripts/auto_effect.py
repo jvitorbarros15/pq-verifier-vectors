@@ -14,7 +14,7 @@ HERE = ROOT
 CLASSES = ("content", "norm or hash", "structure", "encoding", "valid rejected")
 CONTENT = ("message", "root,", "key identifier", "randomizer", "chain value", "path node", "in range", "signature broken", "salt", "s2, one coefficient", "public key, one coefficient")
 NORM = ("norm", "half is too long", "sample of 5q")
-STRUCT = ("type", "leaf number 2^h", "levels", "24-byte", "32-byte", "cut after the upper")
+STRUCT = ("type", "leaf number 2^h", "levels", "level count", "24-byte", "32-byte", "cut after the upper")
 
 
 def effect(check):

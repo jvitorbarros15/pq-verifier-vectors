@@ -10,7 +10,7 @@ A verifier that accepts every valid signature can still accept an invalid one. T
 |---|---:|---|
 | `vectors/check_vectors.json` | 69 | round 1, written from the checks of the standards |
 | `vectors/check_vectors_2.json` | 35 | round 2, written after reading which mutants survived |
-| `vectors/check_vectors_3.json` | 4 | round 3, written after a test on a fourth verifier |
+| `vectors/check_vectors_3.json` | 10 | round 3, written last: four for LMS and HSS, six for Falcon-1024 |
 | `vectors/negative_vectors.json` | 20 | earlier set: LMS, HSS, Falcon-512, ETHFALCON (Keccak) and ML-DSA-44 |
 
 Each file is a JSON list. A record has `scheme`, `check` (what it targets; `id` and `note` in the earlier set) and `expected`, which is `reject` or `accept`. Bytes are hex with a `0x` prefix.
@@ -18,7 +18,7 @@ Each file is a JSON list. A record has `scheme`, `check` (what it targets; `id` 
 | Scheme | Input fields |
 |---|---|
 | `LMS`, `HSS` | `publicKey`, `message`, `signature` as in RFC 8554 |
-| `Falcon-512 encoded` | `publicKey`, `message`, `signature` in the standard byte encoding |
+| `Falcon-512 encoded`, `Falcon-1024 encoded` | `publicKey`, `message`, `signature` in the standard byte encoding |
 | `Falcon-512`, `Falcon-512 packed`, `ETHFALCON` | `message`, `salt`, `s2` and the key as `h` (512 decimal coefficients) or `ntth` (after six layers of the NTT, as ZKNOX's falcon8 stores it); `s2` and `ntth` are 32 words of sixteen 16-bit coefficients, lowest first; `Falcon-512` records in rounds 1 and 2 also carry the standard bytes |
 | `ML-DSA-44` | `publicKey`, `message`, `signature`, `context` |
 
@@ -28,18 +28,23 @@ Passing does not show that a verifier is correct: the vectors cover the checks w
 
 ## Main result
 
-Every single edit of five kinds was made to the decision code of three Solidity verifiers. A fourth verifier, KBryan's for LMS and HSS, was mutated only after rounds 1 and 2 were fixed. Counts come from `results/auto_*.csv`: `scripts/auto_summary.py` prints them, `scripts/auto_random.py` the blind changes, `scripts/kbryan_summary.py` the last column. NIST's ACVP cases, which add 3 to the LMS row of existing vectors, are in `results/auto_lms_acvp.csv`.
+Every single edit of five kinds was made to the decision code of three Solidity verifiers. A fourth, KBryan's for LMS and HSS, was mutated only after rounds 1 and 2 were fixed. `scripts/judged.py` says which surviving mutants can change an answer, and `scripts/auto_tables.py` prints the counts below them.
 
-| | LMS/HSS | SKALE Falcon | ZKNOX falcon8 | All three | KBryan |
-|---|---:|---:|---:|---:|---:|
-| Mutants that compile | 515 | 296 | 307 | 1,118 | 458 |
-| Survive the valid vectors | 136 | 96 | 66 | 298 | 113 |
-| caught by failing vectors that already existed | 12 | 14 | 2 | 28 | 9 |
-| caught by blind changes to valid signatures | 9 | 13 | 4 | 26 | 10 |
-| caught by round 1 | 25 | 33 | 22 | 80 | 18 |
-| caught by rounds 1 and 2 | 40 | 44 | 29 | 113 | 29 |
+| | LMS/HSS | ZKNOX falcon8 | SKALE Falcon | KBryan |
+|---|---:|---:|---:|---:|
+| Mutants that compile | 515 | 307 | 296 | 458 |
+| Survive the valid vectors | 136 | 66 | 96 | 113 |
+| can change an answer | 40 | 30 | 55 | 36 |
+| caught by failing vectors of others | 11 | 0 | 14 | 9 |
+| caught by a blind fuzzer, mean of 10 runs | 10.4 | 4.0 | 10.6 | 8.4 |
+| caught by a fuzzer that knows the fields, mean of 10 runs | 17.1 | 7.8 | 24.6 | 15.7 |
+| caught by round 1 | 25 | 22 | **33** | **18** |
+| caught by rounds 1 and 2 | 40 | 29 | 44 | **29** |
+| caught by rounds 1, 2 and 3 | 40 | 29 | 51 | 36 |
 
-Round 1 is a blind test on SKALE's Falcon library, and rounds 1 and 2 are on KBryan's verifier. There, 77 of the 113 survivors were judged equivalent or redundant, and round 3 catches the seven others that rounds 1 and 2 miss. Of the 298, 122 were judged equivalent or redundant by one person reading the code; only two of those are proved.
+Bold numbers are blind tests: the vectors were fixed before those mutants were run. The others show only what can be caught. The judgement of which mutants count was made by one person reading the code. `results/trace.csv` maps every vector to its clause and to the mutants it catches.
+
+The expected answers were checked on Cisco's `hash-sigs` and on the reference code of the Falcon submission: 96 of the 114 vectors fit one of them, and all 96 agree (`results/cref_check.csv`).
 
 ## Run it again
 
@@ -53,10 +58,12 @@ Needs Python 3.10 or later with numpy, [Foundry](https://github.com/foundry-rs/f
     python scripts/auto_mutants.py lms         # or fndsa, falcon8, kbryan: valid and existing failing vectors on every mutant
     python scripts/auto_mutants.py lms --checks            # round 1 on the survivors
     python scripts/auto_mutants.py lms --checks --round2
-    python scripts/auto_mutants.py lms --random            # blind changes
+    python scripts/auto_fuzz.py lms blind                  # or fields: ten runs of a fuzzer on the survivors
     python scripts/auto_mutants.py lms --acvp              # NIST's ACVP cases
     python scripts/auto_mutants.py lms --atlas             # the Atlas wallet's LMS cases
     python scripts/auto_suite.py lms                       # the repository's own tests
+    python scripts/judged.py && python scripts/auto_tables.py    # the tables
+    python scripts/cref_check.py                           # reference code in C; needs `ziglang` from PyPI in tools/zig-env
 
 `PQ_TOOLS`, `FORGE` and `HALMOS` set the tool folder and the programs. `MUTANT_WORKERS` sets the number of parallel forge runs (default 2). The scripts were written and run on Windows with Git Bash. `fetch.sh` has been checked for its commits, file hashes and copies, but not run from an empty folder yet.
 
