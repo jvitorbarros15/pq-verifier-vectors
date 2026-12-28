@@ -1,0 +1,19 @@
+kind,query,date,hits,repositories
+code,Falcon512 verify extension:sol,2026-12-28,22,12
+code,HashToPoint falcon extension:sol,2026-12-28,87,22
+code,12289 falcon verify extension:sol,2026-12-28,50,20
+code,34034726 extension:sol,2026-12-28,44,20
+code,70265242 extension:sol,2026-12-28,4,2
+code,FNDSA verify extension:sol,2026-12-28,25,5
+code,LMOTS extension:sol,2026-12-28,16,8
+code,LMS_SHA256 extension:sol,2026-12-28,17,8
+code,HSS LMS verify extension:sol,2026-12-28,50,15
+code,8554 LMS signature extension:sol,2026-12-28,32,10
+repo,falcon solidity,2026-12-28,9,9
+repo,falcon-512 solidity,2026-12-28,3,3
+repo,falcon ethereum verifier,2026-12-28,3,3
+repo,fn-dsa solidity,2026-12-28,2,2
+repo,lms solidity,2026-12-28,14,14
+repo,hash-based signature solidity,2026-12-28,8,8
+repo,post-quantum signature solidity,2026-12-28,40,40
+repo,leighton-micali ethereum,2026-12-28,0,0

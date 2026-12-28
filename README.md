@@ -52,6 +52,8 @@ Three language models (Claude Fable, GPT Astra, Gemini) judged which survivors c
 
 Medusa is a coverage-guided fuzzer. It ran on these 55 mutants only, once, for one hour per verifier. It catches 25 of the 41 that the vectors catch and five edits to Atlas's verifier that they miss; the other fuzzers find those five too. Vectors and fuzzers together catch 46. On the two Falcon verifiers it made few calls (12,410 and 1,985), because each call runs the original and nine mutants.
 
+Two more generators were written after the results were known, so their scores are fitted. A fuzzer that makes its own Falcon keys and aims at the norm bound catches 3.2 of 9 mutants of QuantumAccount and 7.0 of 9 of Tetration on average, 12 of 18 in its ten runs together (the vectors: 13). With it the four fuzzers together also reach 41 of the 55, though not the same ones; vectors and fuzzers together catch 49. A generator that signs under every pair of type codes for Atlas's verifier (258 vectors) catches the nine edits there that the 114 vectors miss, because we had remade each check for one parameter set only. If you port the vectors, make each check for every parameter set and with a wrong code in the key alone, in the signature alone and in both.
+
 The vectors were also run on old versions of public verifiers: they show seven of the eight published faults we found in the histories (`results/real_faults.csv`). They miss a sign fault in Tetration's Falcon. Three of the eight were known before the vectors were written.
 
 ## Earlier results
@@ -97,6 +99,10 @@ Needs Python 3.10 or later with numpy, [Foundry](https://github.com/foundry-rs/f
     python scripts/holdout_excluded.py         # arguments for the 60 left out
     python scripts/holdout_medusa.py atlas 3600 5    # needs Medusa 1.5.1 and solc 0.8.30 (as solc-real.exe) in tools/medusa
     python scripts/holdout_medusa_summary.py   # what Medusa finds, against the others
+    python scripts/holdout_ownkey.py quantum   # or tetration: the fuzzer with its own Falcon keys
+    python scripts/lms_codes.py                # the type-code generator for Atlas's verifier
+    python scripts/holdout_together.py         # all detectors together
+    python scripts/holdout_lines.py            # per source line, and without one verifier at a time
     python scripts/holdout_summary.py          # the first table above
     python scripts/cref_check.py                           # reference code in C; needs `ziglang` from PyPI in tools/zig-env
 

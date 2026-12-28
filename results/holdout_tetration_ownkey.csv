@@ -1,0 +1,20 @@
+id,status,cases_per_seed,seeds,different
+tetration-169b77,ran,220,,0
+tetration-a10bf0,ran,220,,0
+tetration-95c62c,ran,220,,0
+tetration-13e6cc,ran,220,,0
+tetration-0cbd2e,ran,220,,0
+tetration-a20264,ran,220,,0
+tetration-b51133,ran,220,,0
+tetration-701ee9,ran,220,1 2 3 4 5 6 7 8 9 10,120
+tetration-9aff3f,ran,220,1 2 3 4 5 6 7 8 9 10,529
+tetration-ca13a7,ran,220,1 2 3 4 5 6 7 8 9 10,120
+tetration-e0eb16,ran,220,1 2 3 4 5 6 7 8 9 10,116
+tetration-7c3a7c,ran,220,,0
+tetration-0991d4,ran,220,,0
+tetration-66f61e,ran,220,1 2 3 4 5 6 7 8 9 10,468
+tetration-071a98,ran,220,,0
+tetration-c392e2,ran,220,,0
+tetration-d596fd,ran,220,,0
+tetration-ef8021,ran,220,1 2 3 4 5 6 7 8 9 10,116
+tetration-09b005,ran,220,1 2 3 4 5 6 7 8 9 10,464

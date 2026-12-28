@@ -66,3 +66,11 @@ Written on 27 December 2026, after the results above were known and in answer to
 - **Excluded mutants.** `holdout_excluded.py` gives an argument for each of the 60, checkable on the source.
 - **Repairs.** Three of the 41 catches are edits that repair a fault of the original (the strict bound of QuantumAccount and Tetration). The rule above counts them, because the answer changes. The paper gives the count without them too.
 - **Correction.** The Tetration faults named under "Real faults" were fixed in d115297; cd7957d is the version the vectors run on.
+
+Written on 28 December 2026, after everything above was known.
+
+- **Fuzzer with its own Falcon keys** (`holdout_ownkey.py`), on QuantumAccount and Tetration: it draws s1 and s2, sets the squared norm within 3 of the bound in half of the cases and between 0.5 and 1.5 times the bound in the others, and solves for the key; one case in four then gets one edit of the field fuzzer. Same number of cases per run and the same ten seeds as the other fuzzers. It was written to answer a review of the paper, knowing which mutants had been missed. Two mutants of Tetration ran out of time while the computer was busy and were run again alone with the same cases.
+- **Type-code generator for Atlas's verifier** (`lms_codes.py`): signatures under every pair of type codes in key and signature, 258 vectors, 10 to accept.
+- **Other ways to count** (`holdout_lines.py`, `holdout_together.py`): per source line, without one verifier at a time, and all fuzzers together. They run nothing.
+- **Falcon-1024** (`census_1024.py`): the four vectors of round 3 that fit ZKNOX's packed key, on its Falcon-1024 verifier.
+- **Searches** (`census_search.py`): the GitHub searches run again with a record.

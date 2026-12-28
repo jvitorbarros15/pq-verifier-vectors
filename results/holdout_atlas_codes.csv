@@ -1,0 +1,25 @@
+id,rounds_1_to_3,codes_that_differ,first
+atlas-78ef3c,caught,0,
+atlas-b5d2d6,,20,"tree type 5; one-time type 0 in the key, 4 in the signature, 34 chains"
+atlas-e746fd,,2,"one-time type 4; tree type 4 in the key, 4 in the signature, 0 path nodes"
+atlas-24b502,caught,0,
+atlas-7efa9e,caught,20,"tree type 5; one-time type 4 in the key, 0 in the signature, 34 chains"
+atlas-4f186c,caught,40,"one-time type 4; tree type 5 in the key, 0 in the signature, 5 path nodes"
+atlas-17573d,caught,0,
+atlas-191342,caught,0,
+atlas-c6fbd7,caught,0,
+atlas-789d77,,10,"tree type 5; one-time type 5 in the key, 4 in the signature, 34 chains"
+atlas-925d26,,10,"tree type 5; one-time type 0 in the key, 4 in the signature, 34 chains"
+atlas-9349c3,caught,0,
+atlas-a7f655,caught,0,
+atlas-78cef7,,10,"tree type 5; one-time type 4 in the key, 5 in the signature, 34 chains"
+atlas-4b2956,caught,10,"tree type 5; one-time type 4 in the key, 0 in the signature, 34 chains"
+atlas-9e142a,caught,20,"one-time type 4; tree type 5 in the key, 6 in the signature, 5 path nodes"
+atlas-d6a563,,20,"one-time type 4; tree type 5 in the key, 0 in the signature, 5 path nodes"
+atlas-37556b,caught,0,
+atlas-5807bf,caught,0,
+atlas-86dec5,caught,0,
+atlas-0f6a1f,,1,"one-time type 4; tree type 4 in the key, 4 in the signature, 0 path nodes"
+atlas-98d769,,1,"one-time type 4; tree type 10 in the key, 10 in the signature, 30 path nodes"
+atlas-4502dd,caught,0,
+atlas-80c63f,,2,"one-time type 4; tree type 4 in the key, 4 in the signature, 0 path nodes"
