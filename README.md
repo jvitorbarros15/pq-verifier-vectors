@@ -18,7 +18,7 @@ Each file is a JSON list. A record has `scheme`, `check` (what it targets; `id` 
 |---|---|
 | `LMS`, `HSS` | `publicKey`, `message`, `signature` as in RFC 8554 |
 | `Falcon-512 encoded` | `publicKey`, `message`, `signature` in the standard byte encoding |
-| `Falcon-512`, `Falcon-512 packed`, `ETHFALCON` | `message`, `salt`, `s2` and the key as `h` or, in the NTT domain, `ntth`: 32 words of sixteen 16-bit coefficients, lowest first; `Falcon-512` records in rounds 1 and 2 also carry the standard bytes |
+| `Falcon-512`, `Falcon-512 packed`, `ETHFALCON` | `message`, `salt`, `s2` and the key as `h` (512 decimal coefficients) or `ntth` (NTT domain); `s2` and `ntth` are 32 words of sixteen 16-bit coefficients, lowest first; `Falcon-512` records in rounds 1 and 2 also carry the standard bytes |
 | `ML-DSA-44` | `publicKey`, `message`, `signature`, `context` |
 
 A verifier passes if it accepts every `accept` record and returns false or reverts on every `reject` record. Skip records for parameters or encodings it does not take. The `Falcon-512 packed` records follow the format of one verifier (ZKNOX's falcon8), not a standard. For ML-DSA, use [Wycheproof](https://github.com/C2SP/wycheproof).
