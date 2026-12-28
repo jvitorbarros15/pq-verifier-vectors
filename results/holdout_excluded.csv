@@ -1,0 +1,61 @@
+id,line,edited_line,kind,why,computed
+atlas-c67d4e,16,if (pk.length != 56 || sig.length <= 1132) return false;,later check,"the exact length test six lines on needs 1132 + 32h >= 1292 bytes, so lengths near 1132 are refused either way","all lengths below 3000, all five types"
+atlas-ff1c48,16,if (pk.length != 56 || sig.length < 1133) return false;,later check,"the exact length test six lines on needs 1132 + 32h >= 1292 bytes, so lengths near 1132 are refused either way","all lengths below 3000, all five types"
+atlas-2a376e,16,if (pk.length != 56 || sig.length < 1131) return false;,later check,"the exact length test six lines on needs 1132 + 32h >= 1292 bytes, so lengths near 1132 are refused either way","all lengths below 3000, all five types"
+atlas-7c35bf,17,uint256 lmsType = uint32(bytes4(pk[0:5]));,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+atlas-d525ff,18,if (uint32(bytes4(pk[4:9])) != LMOTS_SHA256_N32_W8) return false;,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+atlas-0e785f,22,uint256 q = uint32(bytes4(sig[0:5]));,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+atlas-4b23c2,23,if (uint32(bytes4(sig[4:9])) != LMOTS_SHA256_N32_W8) return false;,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+atlas-f48f6c,24,if (uint32(bytes4(sig[1128:1133])) != lmsType) return false;,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+atlas-660234,25,if (q >> h > 0) return false;,same value,"q >> h is unsigned, so > 0 and != 0 agree",
+atlas-a51be6,29,"if iszero(staticcall(gas(), 2, p, len, out, 33)) { revert(0, 0) }",same value,"the SHA-256 precompile returns 32 bytes, so a 33-byte output window receives the same 32",
+atlas-cd329e,29,"if iszero(staticcall(gas(), 2, p, len, out, 32)) { revert(1, 0) }",revert data,"only the data returned with a revert changes, and a revert is a rejection whatever it returns",
+atlas-2b5df9,29,"if iszero(staticcall(gas(), 2, p, len, out, 32)) { revert(0, 1) }",revert data,"only the data returned with a revert changes, and a revert is a rejection whatever it returns",
+atlas-c99a8f,31,"let buf := mload(0x41)          // chain / tree-node input, at most 86 bytes",memory layout,"the buffers start at a higher address; every byte that is hashed is written first, so the old contents do not matter",
+atlas-6491f1,32,"let kbuf := add(buf, 97)        // I || q || D_PBLC || z[0..33], 1110 bytes",memory layout,"kbuf moves by one byte; buf uses 86 bytes, so the two still do not overlap",
+atlas-8b2192,32,"let kbuf := add(buf, 95)        // I || q || D_PBLC || z[0..33], 1110 bytes",memory layout,"kbuf moves by one byte; buf uses 86 bytes, so the two still do not overlap",
+atlas-466e09,33,"let mbuf := add(kbuf, 1153)     // I || q || D_MESG || C || message",memory layout,mbuf moves by one byte; it is hashed before kbuf is written and starts after its 1110 bytes,
+atlas-69b797,33,"let mbuf := add(kbuf, 1151)     // I || q || D_MESG || C || message",memory layout,mbuf moves by one byte; it is hashed before kbuf is written and starts after its 1110 bytes,
+atlas-459f7a,39,"calldatacopy(add(mbuf, 22), add(sig.offset, 8), 33)",memory layout,"the extra byte is the first of the message, which the next line writes, or lies after the 54 hashed bytes if the message is empty",
+atlas-105179,50,"for { let i := 0 } iszero(gt(i, 34)) { i := add(i, 1) } {",memory layout,"a 35th chain is computed and stored at bytes 1110 to 1141 of kbuf, after the 1110 that are hashed and before mbuf",
+atlas-d022dd,50,"for { let i := 0 } lt(i, 35) { i := add(i, 1) } {",memory layout,"a 35th chain is computed and stored at bytes 1110 to 1141 of kbuf, after the 1110 that are hashed and before mbuf",
+atlas-e89fdb,56,"calldatacopy(add(buf, 23), yp, 33)",memory layout,"the extra byte is byte 55 of buf, and 55 bytes (0 to 54) are hashed; later uses write it first",
+atlas-72910b,60,"if iszero(staticcall(gas(), 2, buf, 55, add(buf, 23), 33)) { revert(0, 0) }",same value,"the SHA-256 precompile returns 32 bytes, so a 33-byte output window receives the same 32",
+atlas-a9e013,60,"if iszero(staticcall(gas(), 2, buf, 55, add(buf, 23), 32)) { revert(1, 0) }",revert data,"only the data returned with a revert changes, and a revert is a rejection whatever it returns",
+atlas-cf2cbd,60,"if iszero(staticcall(gas(), 2, buf, 55, add(buf, 23), 32)) { revert(0, 1) }",revert data,"only the data returned with a revert changes, and a revert is a rejection whatever it returns",
+atlas-277ef7,79,"calldatacopy(add(buf, 22), pp, 33)",memory layout,"the extra byte is byte 54 of buf, which the next line overwrites",
+atlas-4bf86f,84,"calldatacopy(add(buf, 54), pp, 33)",memory layout,"the extra byte is byte 86 of buf, and 86 bytes (0 to 85) are hashed; kbuf starts at 96 and is no longer needed",
+coldai-a73cc8,28,if (sig.length > SIG_LEN) return false;,later check,"a shorter signature reaches a slice that ends at byte 2508, so the call reverts, or an earlier check refuses it",run on all 2508 shorter lengths
+coldai-7c2c6b,29,uint32 q = uint32(bytes4(sig[0:5]));,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+coldai-92d867,30,if (uint32(bytes4(sig[4:9])) != LMOTS_SHA256_N32_W4) return false;,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+coldai-6b38c2,32,if (uint32(bytes4(sig[lmsTypeAt:lmsTypeAt + 5])) != LMS_SHA256_M32_H10) return false;,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+coldai-06fb1e,35,bytes32 c = bytes32(sig[8:41]);,same value,"the slice is one byte longer, still inside the input, and the conversion keeps the same first bytes",
+coldai-22138c,36,"bytes32 kc = _otsCandidate(id, q, c, message, sig[40:41 + P * 32]);",same value,"only the offset of this slice is used, never its length; its end is still inside the signature, whose length is already checked",
+coldai-072389,36,"bytes32 kc = _otsCandidate(id, q, c, message, sig[40:39 + P * 32]);",same value,"only the offset of this slice is used, never its length; its end is still inside the signature, whose length is already checked",
+coldai-f8545a,36,"bytes32 kc = _otsCandidate(id, q, c, message, sig[40:40 + P * 33]);",same value,"only the offset of this slice is used, never its length; its end is still inside the signature, whose length is already checked",
+coldai-15aea3,36,"bytes32 kc = _otsCandidate(id, q, c, message, sig[40:40 + P * 31]);",same value,"only the offset of this slice is used, never its length; its end is still inside the signature, whose length is already checked",
+coldai-f6631b,44,if (node & 1 >= 1) {,same value,"node & 1 is 0 or 1, so >= 1 and == 1 agree",
+coldai-93165f,79,bytes memory buf = new bytes(56);,memory layout,"54, 55 and 56 bytes all take 64 bytes of memory; the length field of buf is never read and the hash takes 55 bytes",
+coldai-a0ff3c,79,bytes memory buf = new bytes(54);,memory layout,"54, 55 and 56 bytes all take 64 bytes of memory; the length field of buf is never read and the hash takes 55 bytes",
+coldai-724c29,89,for (uint256 i = 0; i <= P; i++) {,memory layout,"the 68th step writes from byte 2166 of pub on, after its data, over padding and the first 22 bytes of the length field of buf, which is never read again",
+coldai-e2d03a,95,"calldatacopy(add(b, 23), yAt, 33)",memory layout,"the extra byte is byte 55 of buf, and 55 bytes (0 to 54) are hashed",
+coldai-ddd9e5,96,"mstore8(add(b, 21), shr(8, i))",same value,"it writes zero at byte 21, which the next line overwrites; byte 20, no longer written, is already zero",all i
+coldai-c6c9f9,96,"mstore8(add(b, 20), shr(9, i))",same value,"i is at most 66, so i >> 7, i >> 8 and i >> 9 are all zero",all i
+coldai-af1ba3,96,"mstore8(add(b, 20), shr(7, i))",same value,"i is at most 66, so i >> 7, i >> 8 and i >> 9 are all zero",all i
+coldai-97c7dc,96,"mstore8(sub(b, 20), shr(8, i))",same value,"it writes i >> 8 = 0 into a zero byte of the length field of buf; byte 20, no longer written, is already zero",all i
+coldai-0d82bc,101,"ok := and(ok, staticcall(gas(), 0x02, b, 55, add(b, 23), 33))",same value,"the SHA-256 precompile returns 32 bytes, so a 33-byte output window receives the same 32",
+coldai-0859ee,105,(deleted),gas,"the SHA-256 precompile fails only when gas runs out, and the rule gives the call far more gas than it needs",
+quantum-7b639c,193,if (si >= FalconConstants.Q_HALF) {,bound,"only the coefficient 6144 (or 6145) is folded differently, and either square alone exceeds the bound, so both versions reject",arithmetic
+quantum-d9882f,232,if (j + 1 > _RATE) {,same value,"j is even, so all three conditions first hold at j = 136",all j
+quantum-32dacf,232,if (j + 0 >= _RATE) {,same value,"j is even, so all three conditions first hold at j = 136",all j
+quantum-020b27,240,if (checkx >= Q_HALF) {,bound,"only the coefficient 6144 (or 6145) is folded differently, and either square alone exceeds the bound, so both versions reject",arithmetic
+tetration-7c3a7c,10,uint256 constant sigBytesLen = 667;,unused,the constant is never used,
+tetration-0991d4,10,uint256 constant sigBytesLen = 665;,unused,the constant is never used,
+tetration-169b77,43,if (j >= 16) {,same value,"j grows by one and goes back to 0 at 16, so it never passes 16",
+tetration-a10bf0,63,"require(h.length <= 512, ""Invalid public key length"");",later check,"the transform of a shorter key has at most 256 elements, and mulNTT asserts equal lengths",run on all 512 shorter lengths
+tetration-13e6cc,65,"require(signature.s1.length <= 512, ""Invalid signature length"");",later check,"a shorter s1 is read out of bounds in the loop of 512 steps, which reverts",run on all 512 shorter lengths
+tetration-071a98,66,uint256[] memory s1 = new uint256[](513);,same value,the 513th element is never read: nTT splits by length / 2 and the other loops stop at 512,
+tetration-c392e2,73,uint qs1 = 6145; // q >> 1;,bound,"only the coefficient 6144 (or 6145) is folded differently, and either square alone exceeds the bound, so both versions reject",arithmetic
+tetration-d596fd,73,uint qs1 = 6143; // q >> 1;,bound,"only the coefficient 6144 (or 6145) is folded differently, and either square alone exceeds the bound, so both versions reject",arithmetic
+tetration-a20264,76,if (s0[i] >= qs1) {,bound,"only the coefficient 6144 (or 6145) is folded differently, and either square alone exceeds the bound, so both versions reject",arithmetic
+tetration-b51133,84,if (s1[i] >= qs1) {,bound,"only the coefficient 6144 (or 6145) is folded differently, and either square alone exceeds the bound, so both versions reject",arithmetic

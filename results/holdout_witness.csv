@@ -1,0 +1,12 @@
+id,input,standard,original,mutant,changes
+atlas-80c63f,"tree type 4, height 0",reject,rejects,accepts,yes
+atlas-80c63f,"tree type 10, height 30",reject,rejects,accepts,yes
+atlas-98d769,"tree type 10, height 30",reject,rejects,accepts,yes
+atlas-e746fd,"tree type 4, height 0",reject,rejects,accepts,yes
+atlas-e746fd,"tree type 10, height 30",reject,rejects,accepts,yes
+atlas-0f6a1f,"tree type 4, height 0",reject,rejects,accepts,yes
+quantum-8a4058,norm one below the bound,accept,accepts,rejects,yes
+quantum-e38941,key field 0 written as q,reject,rejects,accepts,yes
+quantum-fc6c81,"key one byte shorter, the byte was zero",reject,rejects,accepts,yes
+tetration-e0eb16,norm one below the bound,accept,accepts,rejects,yes
+tetration-ef8021,norm one below the bound,accept,accepts,rejects,yes

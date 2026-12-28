@@ -56,3 +56,13 @@ All dated 27 December 2026.
 - **All survivors are judged**, the caught ones too, not only a sample of them.
 - **Repository tests.** ColdAI has none for its verifier and Atlas's cases are already among the vectors by others. QuantumAccount's test file does not build at the commit we use: one of its three tests calls functions that its mock file no longer has. We ran the other two.
 - **Real faults.** Commits of format changes, of code before the first version that verifies a signature, of the key recovery mode, and of a decoder that only tests call are left out.
+
+## Additions
+
+Written on 27 December 2026, after the results above were known and in answer to reviews of the paper. They change neither the vectors nor the counts above.
+
+- **Coverage-guided fuzzer.** Medusa 1.5.1 (`holdout_medusa.py`), on the 55 mutants that can change an answer. Every call takes one of five honest signatures, makes one or two edits to its fields (set, add or subtract one, add q or 256, flip a bit, a small value, longer, shorter) and compares each mutant with the original. Medusa chooses the arguments and keeps the calls that reach new code. One hour per target with five workers, one run, no settings changed after it starts. We tried the harness for 40 seconds per target to make it work: it found 11 on Atlas, 10 on ColdAI, 1 on QuantumAccount and 0 on Tetration. We report whatever the hour gives.
+- **Witnesses.** `holdout_witness.py` holds an input for each of the nine mutants that only the judges had called able to change an answer. They were written after reading the mutants and count as no detector's catch.
+- **Excluded mutants.** `holdout_excluded.py` gives an argument for each of the 60, checkable on the source.
+- **Repairs.** Three of the 41 catches are edits that repair a fault of the original (the strict bound of QuantumAccount and Tetration). The rule above counts them, because the answer changes. The paper gives the count without them too.
+- **Correction.** The Tetration faults named under "Real faults" were fixed in d115297; cd7957d is the version the vectors run on.
