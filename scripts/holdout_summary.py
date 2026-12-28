@@ -20,6 +20,7 @@ for t in ("atlas", "coldai", "quantum", "tetration"):
              rounds123={i for i in src if src[i] & {"r1", "r2", "r3"}}, blind_all={i for i in src if fz["blind"][i]}, fields_all={i for i in src if fz["fields"][i]}, suite=suite)
     known = set().union(*S.values())
     can = known | {i for i in src if judge.get(i, {}).get("majority") == "CAN"}
+    seeds_all = [n + sum(str(i) in v for v in fz["fields"].values()) for i, n in enumerate(seeds_all, 1)]
     row = dict(sites=len(rows), compiled=len(ran), survive=len(live), can=len(can), shown=len(known), **{k: len(v) for k, v in S.items()},
                blind_mean=sum(len(v) for v in fz["blind"].values()) / 10, fields_mean=sum(len(v) for v in fz["fields"].values()) / 10,
                fields_min=min(sum(str(s) in v for v in fz["fields"].values()) for s in range(1, 11)), fields_max=max(sum(str(s) in v for v in fz["fields"].values()) for s in range(1, 11)),
@@ -27,4 +28,5 @@ for t in ("atlas", "coldai", "quantum", "tetration"):
     print(t, row)
     print("   missed by rounds 1 to 3:", {i: "+".join(k for k in ("others", "blind_all", "fields_all", "suite") if i in S[k]) or "judges" for i in sorted(can - S["rounds123"])})
     total = {k: total.get(k, 0) + v for k, v in row.items()}
+total |= dict(fields_min=min(seeds_all), fields_max=max(seeds_all))
 print("total", {k: round(v, 1) for k, v in total.items()}, "rounds 1 to 3:", f"{total['rounds123'] / total['can']:.1%}")
